@@ -412,7 +412,8 @@ function renderForm(){ $("#g2").innerHTML=F2.map(field).join("")+upBox; $("#g3")
 const LAB=Object.fromEntries([...F2,...F3].map(f=>[f[0],f[1]]));
 function bad(k){ const v=String(S.d[k]||"").trim(); if(!v) return true; if(k==="email") return !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); if(k==="lic"||k==="uni") return !/^\d+$/.test(v); return false; }
 /* كود الجهة: يُتحقق منه لدى خادم بيان، ويُعاد التحقق عند الإرسال */
-let OPEN=!SCRIPT_URL;
+const NEED_CODE=false;   /* true = يُطلب كود الجهة قبل فتح العقد (ويُغيَّر معه NEED_CODE في الخادم) */
+let OPEN=!NEED_CODE||!SCRIPT_URL;
 const post=o=>fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(r=>r.json());
 function gate(){ document.body.classList.toggle("gated",!OPEN); $("#gate").hidden=OPEN; }
 async function checkCode(){
@@ -480,7 +481,7 @@ function toast(m,ms=3400){ const t=$("#toast"); t.textContent=m; t.classList.add
 function dialog(t,steps,msg,acts=[]){ $("#finT").textContent=t; $("#finSteps").innerHTML=steps.map(s=>`<li><i></i>${s}</li>`).join(""); $("#finMsg").textContent=msg; acts_(acts); $("#fin").hidden=false; }
 function acts_(a){ $("#finAct").innerHTML=""; a.forEach(([l,c,f])=>{ const b=document.createElement("button"); b.type="button"; b.className="btn "+c; b.textContent=l; b.onclick=f; $("#finAct").appendChild(b); }); const b=$("#finAct button"); if(b) b.focus(); }
 const step=(i,c)=>{ $$("#finSteps li")[i].className=c; }, closeD=()=>{ $("#fin").hidden=true; };
-$("#bClear").onclick=()=>dialog("مسح بيانات العقد؟",[],"تُمسح البيانات والتوقيع والصور من هذا الجهاز، ولا يمكن استرجاعها.",[["إلغاء","g",closeD],["مسح البيانات","p",()=>{ try{localStorage.removeItem(KEY);}catch(e){} S=blank(); showMiss=false; clearSig(); OPEN=!SCRIPT_URL; $("#code").value=""; gate(); closeD(); renderForm(); pics(); update(); show("info",true); }]]);
+$("#bClear").onclick=()=>dialog("مسح بيانات العقد؟",[],"تُمسح البيانات والتوقيع والصور من هذا الجهاز، ولا يمكن استرجاعها.",[["إلغاء","g",closeD],["مسح البيانات","p",()=>{ try{localStorage.removeItem(KEY);}catch(e){} S=blank(); showMiss=false; clearSig(); OPEN=!NEED_CODE||!SCRIPT_URL; $("#code").value=""; gate(); closeD(); renderForm(); pics(); update(); show("info",true); }]]);
 
 /* ---------- ملف العقد PDF ---------- */
 function page(body){ const p=document.createElement("div"); p.className="pg"; const h=S.d.date&&hijri(S.d.date);
@@ -523,7 +524,7 @@ async function send(){
   if(!SCRIPT_URL){ step(1,"skip"); $("#finT").textContent="نسخة معاينة"; $("#finMsg").textContent="العقد جاهز، ولم يُرسل إلى أي جهة لأن هذه نسخة معاينة. يمكن تحميل ملف العقد لمراجعته."; acts_([["تحميل العقد PDF","p",()=>savePdf(pdf)],["إغلاق","g",closeD]]); return; }
   step(1,"run"); const id=SUB=SUB||"C"+Date.now().toString(36).toUpperCase(); let j=null;
   try{ j=await post({id,code:S.code,data:S.d,hijri:(hijri(S.d.date)||[]).join("/"),ack:S.ack,pdf}); }catch(x){}
-  if(j&&(j.error==="code"||j.error==="wait")){ step(1,"fail"); $("#finT").textContent="تعذّر الإرسال"; $("#finMsg").textContent=j.error==="wait"?"الخدمة مشغولة. تُعاد المحاولة بعد 10 دقائق، والبيانات محفوظة.":"كود الجهة لم يعد فعّالاً. يُتواصل مع إدارة بيان، والبيانات محفوظة."; acts_([["إغلاق","g",closeD]]); return; }
+  if(j&&(j.error==="code"||j.error==="wait")){ step(1,"fail"); $("#finT").textContent="تعذّر الإرسال"; $("#finMsg").textContent=j.error==="wait"?"الخدمة مشغولة. تُعاد المحاولة لاحقاً، والبيانات محفوظة.":"كود الجهة لم يعد فعّالاً. يُتواصل مع إدارة بيان، والبيانات محفوظة."; acts_([["إغلاق","g",closeD]]); return; }
   if(!j||!j.ok){ step(1,"fail"); $("#finT").textContent="تعذّر الإرسال"; $("#finMsg").textContent="لم يصل العقد، والبيانات محفوظة على هذا الجهاز. تُعاد المحاولة بعد التحقق من الاتصال."; acts_([["إعادة المحاولة","p",send],["إغلاق","g",closeD]]); return; }
   step(1,"done"); SUB=""; S.sent=j.ref; update(); $("#finT").textContent="تم اعتماد العقد"; $("#finMsg").textContent=`وصل العقد إلى إدارة بيان. رقم المرجع: ${j.ref}`; acts_([["تحميل العقد PDF","p",()=>savePdf(pdf)],["إغلاق","g",closeD]]);
 }
