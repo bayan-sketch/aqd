@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#24385F">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/favicon.png">
+<title>عقد مشروع بيان | بيان</title>
+<style>
+@font-face{font-family:"DIN Next Arabic";src:url("assets/din-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DIN Next Arabic";src:url("assets/din-medium.woff2") format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:"TS Al-Burda";src:url("assets/burda.woff2") format("woff2");font-display:swap}
+:root{
+  --navy:#24385F; --teal:#457C8A; --red:#C05648; --peach:#D89478;
+  --navy-t:#EAEEF5; --teal-t:#E6F0F2; --red-t:#F8E8E5; --peach-t:#FAEEE8;
+  --bg:#F3F5F9; --ink:#1F2B42; --muted:#5F6A7E; --line:#E1E6EE; --line2:#EEF1F6;
+  --ui:"DIN Next Arabic",system-ui,sans-serif; --ttl:"TS Al-Burda","DIN Next Arabic",sans-serif;
+  --r-lg:20px; --r-md:14px; --r-sm:10px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,select{font:inherit;color:inherit;max-width:100%;min-width:0}
+svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2.5px solid var(--teal);outline-offset:2px}
+
+.hero{background:#fff;position:relative}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,var(--red) 0 33%,var(--teal) 33% 66%,var(--navy) 66%)}
+.hero-in{max-width:1180px;margin:auto;padding:18px 24px 21px;display:flex;gap:22px;align-items:center}
+.logo{height:46px;width:auto;flex:none}
+.hero .sep{width:1px;align-self:stretch;background:var(--line);margin:4px 0}
+.hero h1{font-family:var(--ttl);font-weight:400;font-size:clamp(24px,3vw,31px);margin:0;line-height:1.35;color:var(--navy)}
+.hero p{margin:0;color:var(--muted);font-size:13.5px}
+
+.shell{max-width:1180px;margin:auto;padding:26px 24px 60px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+.tabs{position:sticky;top:18px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:10px}
+.tabs-h{font-size:12.5px;color:var(--muted);padding:6px 10px 10px}
+.tabs-in{display:flex;flex-direction:column;gap:4px}
+.tab{position:relative;border:0;background:none;border-radius:var(--r-md);padding:11px 12px;cursor:pointer;display:flex;align-items:flex-start;gap:12px;text-align:start;transition:background .2s;width:100%}
+.tab:hover{background:var(--line2)}
+.tab .tl{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--navy-t);color:var(--navy);flex:none;transition:background .25s,color .25s}
+.tab b{display:block;font-size:14.5px;font-weight:500;line-height:1.4}
+.tab small{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+.tab small.ok{color:var(--teal)}
+.tab[aria-selected="true"]{background:var(--navy-t)}
+.tab[aria-selected="true"] .tl{background:var(--navy);color:#fff}
+.tab.lock .tl{background:var(--line2);color:var(--muted)}
+
+.wrap{min-width:0}
+.pane{display:none}
+.pane.on{display:block;animation:paneIn .35s var(--ease)}
+@keyframes paneIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+section.block{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);margin-bottom:20px;overflow:hidden}
+.block-h{display:flex;align-items:center;gap:14px;padding:20px 24px}
+.dom{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--navy-t);color:var(--navy);flex:none}
+.dom svg.ic{width:23px;height:23px}
+.dom.t{background:var(--teal-t);color:var(--teal)} .dom.r{background:var(--red-t);color:var(--red)}
+.block-h h2{margin:0;font-size:20px;font-weight:500;line-height:1.4;color:var(--navy)}
+.block-h small{display:block;color:var(--muted);font-size:13.5px;font-weight:400}
+.block-b{padding:4px 24px 24px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.f.full{grid-column:1/-1}
+.f label,.lbl{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:6px}
+.req{color:var(--red);margin-inline-start:4px}
+.f input,.f select{width:100%;border:1.5px solid var(--line);background-color:#FAFBFD;border-radius:var(--r-sm);padding:10px 13px;min-height:47px;outline:none;transition:border-color .2s,box-shadow .2s}
+.f select{appearance:none;-webkit-appearance:none;padding-left:34px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2324385F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center}
+.f input:focus,.f select:focus{border-color:var(--teal);background-color:#fff;box-shadow:0 0 0 4px rgba(69,124,138,.14)}
+.f input[dir=ltr]{text-align:right}
+.f .hint{display:block;font-size:12.5px;color:var(--muted);margin-top:5px}
+.f .err{display:none;font-size:12.5px;color:var(--red);margin-top:5px}
+.f.miss input,.f.miss select{border-color:var(--red);background-color:#FDF3F2}
+.f.miss .err{display:block}
+.code-row{display:flex;gap:10px;max-width:380px}#code{text-align:center!important;letter-spacing:5px;font-weight:500;font-size:18px}#code::placeholder{letter-spacing:2px;color:#93A0B5}#codeF.miss .hint{color:var(--red)}
+.gated .pane{display:none!important}
+.two{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px}
+.warn{display:flex;gap:10px;align-items:flex-start;background:var(--peach-t);color:#8A4A2E;border-radius:var(--r-md);padding:12px 14px;font-size:13.5px;margin-top:16px}
+.party{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.party img{height:42px;width:auto}
+.party p{margin:0;flex:1;min-width:240px;font-size:14.5px}
+.up{display:flex;align-items:center;gap:14px;border:1.5px dashed #C9D1DE;border-radius:var(--r-md);padding:12px 14px;background:#FBFCFE;flex-wrap:wrap}
+.up .pv{width:84px;height:64px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:#93A0B5;overflow:hidden;flex:none}
+.up .pv img{max-width:100%;max-height:100%}
+.up .tx{flex:1;min-width:130px;font-size:13px;color:var(--muted)}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:500;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;transition:background .2s;min-height:46px}
+.btn.p{background:var(--navy);color:#fff}.btn.p:hover{background:#1B2C4C}
+.btn.g{background:#fff;color:var(--navy);border:1.5px solid var(--line)}.btn.g:hover{background:var(--line2)}
+.btn:disabled{opacity:.6;cursor:wait}
+.lnk{background:none;border:0;color:var(--red);cursor:pointer;padding:6px 4px;font-size:13px}
+.pager{display:flex;justify-content:space-between;gap:10px}
+.pager .nx{margin-inline-start:auto}
+
+/* نص العقد: مشترك بين العرض والملف */
+.ct p{margin:0 0 10px}
+.ct .art-h{display:flex;align-items:center;gap:10px;color:var(--navy);font-weight:500;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.ct .art-h i{font-style:normal;color:var(--teal)}
+.ct .art-h s{text-decoration:none;width:1px;height:16px;background:#C9D1DE}
+.ct .li{display:flex;gap:10px;margin:0 0 8px}
+.ct .li>b{flex:none;min-width:22px;color:var(--teal);font-weight:500}
+.ct .li>span{flex:1;min-width:0}
+.ct .pbox{background:#F4F6FA;border-right:4px solid var(--navy);padding:14px 18px;margin:0 0 14px}
+.ct .pbox.b{border-right-color:var(--teal)}
+.ct .pbox h4{margin:0 0 6px;font-size:1.08em;font-weight:500;color:var(--navy)}
+.ct .pbox p{margin:0}
+.ct .em{font-weight:500;color:var(--navy)}
+.ct .v{font-weight:500;color:var(--navy)}
+.ct .nw{white-space:nowrap}
+.ct .e{color:#A8603F}
+.ct .terms{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin:4px 0 12px}
+.ct .terms .h{background:var(--navy);color:#fff;font-weight:500;text-align:center;padding:9px}
+.ct .terms .c{padding:12px 14px}
+.ct .terms>*:nth-child(2n){border-right:1px solid var(--line)}
+.scr{padding:4px 24px 10px}
+.scr .art{padding:16px 0 6px}
+.scr .art-h{font-size:17px}
+.scr .ct{font-size:15px;line-height:1.85}
+.art-h .aic{width:34px;height:34px;border-radius:10px;background:var(--teal-t);color:var(--teal);display:grid;place-items:center;flex:none}
+.art-h .aic svg{width:18px;height:18px}
+.ack{display:flex;gap:12px;align-items:flex-start;padding:18px 24px;border-top:1px solid var(--line);background:var(--navy-t);cursor:pointer;font-weight:500;color:var(--navy)}
+.ack input{width:22px;height:22px;accent-color:var(--navy);margin:2px 0 0;flex:none}
+.ack.miss{background:var(--red-t)}
+
+.sigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.sig-box{position:relative;height:170px;border:1.5px dashed #C9D1DE;border-radius:var(--r-md);background:#FBFCFE}
+.sig-box.has{border:1.5px solid var(--teal)} .sig-box.miss{border:1.5px solid var(--red);background:#FDF3F2}
+.sig-box canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.sig-ph{position:absolute;inset:0;display:grid;place-items:center;color:#8490A5;pointer-events:none}
+.sig-box.has .sig-ph{display:none}
+.sig-tools{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);min-height:36px}
+.stamp{height:170px;flex-direction:column;justify-content:center;text-align:center;gap:8px;flex-wrap:nowrap}
+.stamp .pv{width:120px;height:84px}
+.stamp .tx{flex:none;min-width:0}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line2)}
+.rows span{color:var(--muted);font-size:13.5px;flex:none}.rows b{font-weight:500;text-align:left;overflow-wrap:anywhere;min-width:0}
+.fin-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.note{color:var(--muted);font-size:13px;margin:0 0 14px}
+.done-msg{color:#2F6F5B;font-weight:500;width:100%}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:11px 20px;border-radius:12px;opacity:0;transition:.3s var(--ease);z-index:120;max-width:90vw;text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mdlg{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.mdlg-in{background:#fff;border-radius:18px;padding:26px;width:100%;max-width:440px}
+.mdlg-in>img{display:block;height:54px;margin:0 auto 14px}
+.mdlg-in h3{margin:0 0 14px;font-size:18px;font-weight:500;color:var(--navy);text-align:center}
+.steps{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.steps li{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.steps li i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-style:normal;font-size:12px}
+.steps li.run{color:var(--ink)}.steps li.run i{border-color:var(--teal);border-top-color:transparent;animation:spin .8s linear infinite}
+.steps li.done{color:var(--ink)}.steps li.done i{background:#2F7A5B;border-color:#2F7A5B;color:#fff}.steps li.done i::after{content:"✓"}
+.steps li.fail i{background:var(--red);border-color:var(--red);color:#fff}.steps li.fail i::after{content:"!"}
+.steps li.skip i{border-style:dashed}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mdlg-in small{display:block;color:var(--muted);font-size:13.5px}
+.mdlg-act{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+/* صفحات ملف العقد A4 */
+#rep{position:absolute;left:-12000px;top:0;width:794px}
+.pg{position:relative;width:794px;height:1123px;background:#fff;overflow:hidden;font-family:var(--ui);color:var(--ink);font-size:15px;line-height:1.85;text-align:right}
+.pg-h{position:absolute;top:34px;right:60px;left:60px;height:74px;display:flex;align-items:center;justify-content:space-between}
+.pg-h img{height:50px;width:auto}
+.pg-h .m{font-size:12px;line-height:1.75;color:var(--muted);width:230px}
+.pg-h .m div{display:flex;gap:6px}.pg-h .m b{font-weight:500;color:var(--navy);width:52px;flex:none}
+.pg-bar{position:absolute;top:120px;right:60px;left:60px;height:3px;display:flex}
+.pg-bar i{flex:1}.pg-bar i:nth-child(1){background:var(--navy)}.pg-bar i:nth-child(2){background:var(--teal)}.pg-bar i:nth-child(3){background:var(--red)}
+.pg-b{position:absolute;top:144px;right:60px;left:60px;height:880px;overflow:hidden}
+.pg-b .art-h{font-size:17px;margin-top:12px}
+.pg-f{position:absolute;bottom:30px;right:60px;left:60px;border-top:1px solid var(--line);padding-top:9px;display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+.t1{text-align:center;color:var(--navy);font-family:var(--ttl);font-size:34px;line-height:1.4;margin:0}
+.t2{text-align:center;color:var(--teal);font-size:17px;margin:0 0 16px}
+.cov{text-align:center;padding-top:36px}
+.cov .s{color:var(--teal);font-size:19px;margin:0 0 26px}
+.cov .lg{height:128px;width:auto;margin:0 auto 20px;display:block}
+.cov h1{font-family:var(--ttl);font-weight:400;color:var(--navy);font-size:52px;line-height:1.4;margin:0 0 16px}
+.cov .ln{width:130px;height:2px;background:var(--peach);margin:0 auto 26px}
+.pair{display:flex;gap:28px;text-align:center}
+.pair>div{flex:1;background:#F4F6FA;min-width:0}
+.pair .hd{background:var(--navy);color:#fff;font-weight:500;font-size:16px;padding:12px}
+.pair>div+div .hd{background:var(--teal)}
+.pair .bd{padding:18px 16px}
+.cov .bd{height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.cov .bd b{font-weight:500;font-size:17px;color:var(--navy);line-height:1.6}
+.cov .bd img{max-height:76px;max-width:200px}
+.cov .dt{margin-top:36px;font-size:16px;color:var(--navy)}
+.sg .grid2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto;gap:0 26px}
+.sg .cd{display:grid;grid-template-rows:subgrid;grid-row:span 4;border:1px solid #D5DBE6;border-top:5px solid var(--navy);background:#fff;padding:0 22px 24px;min-width:0}
+.sg .cd.b{border-top-color:var(--teal)}
+.sg .v,.sg .e{font-weight:inherit;color:inherit}
+.sg .who{text-align:center;padding:20px 0 16px;border-bottom:1px solid var(--line)}
+.sg .who small{display:block;font-size:14px;font-weight:500;color:var(--navy);margin-bottom:4px}
+.sg .b .who small{color:var(--teal)}
+.sg .who b{display:block;font-size:18px;font-weight:500;color:var(--navy);line-height:1.6}
+.sg .rp{text-align:center;padding:14px 0 18px;line-height:1.75}
+.sg .rp b{display:block;font-size:16px;font-weight:500;color:var(--ink)}
+.sg .rp>span{font-size:14px;color:var(--muted)}
+.sg .bx small{display:block;font-size:13.5px;font-weight:500;color:var(--navy);margin-bottom:6px}
+.sg .sgn{height:138px;background:#F6F8FB;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative}
+.sg .sgn i{position:absolute;right:26px;left:26px;bottom:28px;height:1px;background:#AEB8C8}
+.sg .sgn img{max-width:230px;max-height:104px;position:relative}
+.sg .bx+.bx{padding-top:18px}
+.sg .stm{height:186px;border:1px solid var(--line);background:#F6F8FB;display:flex;align-items:center;justify-content:center}
+.sg .stm i{width:148px;height:148px;border-radius:50%;border:1.5px dashed #AEB8C8}
+.sg .stm img{max-width:220px;max-height:164px}
+.pg .terms{font-size:13.5px}
+.sg .nm{font-weight:500;color:var(--navy);font-size:16px;margin:0 0 4px}
+.sg .bd p{margin:0 0 4px}
+.sg .fld{display:flex;align-items:flex-end;gap:8px;margin-top:12px;color:var(--muted);font-size:14px}
+.sg .fld .x{flex:1;height:84px;border-bottom:1px dotted #8490A5;display:flex;align-items:flex-end;justify-content:center}
+.sg .fld .x img{max-height:80px;max-width:210px}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr);padding:0 0 40px;gap:0}
+  .tabs{top:0;z-index:15;border-radius:0;border-width:0 0 1px;padding:8px 10px}
+  .tabs-h{display:none}
+  .tabs-in{flex-direction:row;gap:4px}
+  .tab{flex:1;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:8px 4px}
+  .tab .tl{width:32px;height:32px}.tab b{font-size:13px}.tab small{font-size:11.5px}
+  .wrap{padding:18px 14px 0}
+  .hero-in{padding:14px 16px 17px;gap:14px}.logo{height:38px}
+  .block-h{padding:16px}.block-b{padding:2px 16px 18px}.scr{padding:0 16px 6px}.ack{padding:16px}
+}
+@media (max-width:640px){
+  .grid,.sigs,.rows{grid-template-columns:minmax(0,1fr)}
+  .scr .terms{grid-template-columns:1fr}
+  .scr .terms .h1{order:0}.scr .terms .c1{order:1}.scr .terms .h2{order:2}.scr .terms .c2{order:3}
+  .scr .terms>*{border-right:0!important}
+  .fin-row .btn,.pager .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-info" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 3.5h6v2.5H9z"/><path d="M9 11h6M9 15h4"/></symbol>
+ <symbol id="i-terms" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+ <symbol id="i-sign" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+ <symbol id="i-org" viewBox="0 0 24 24"><path d="M4 21V6l8-3 8 3v15M2.5 21h19M9 21v-4h6v4M8.5 9h1M14.5 9h1M8.5 13h1M14.5 13h1"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-goal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+ <symbol id="i-both" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16.500" cy="9" r="2.500"/><path d="M2.500 19c.6-3.400 2.800-5 5.500-5s4.900 1.600 5.500 5M15.500 14c2.900-.3 5 1.400 5.800 4.500"/></symbol>
+ <symbol id="i-task" viewBox="0 0 24 24"><path d="m4 7 1.500 1.500L8 5.500M4 16l1.500 1.500L8 14.500M12 7h8M12 16h8"/></symbol>
+ <symbol id="i-val" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.500"/><path d="M3 10.500h18M7 15h3"/></symbol>
+ <symbol id="i-end" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol>
+ <symbol id="i-law" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.500 6h5zM19 7l-2.500 6h5z"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.500c3-1.300 6-1.300 9 .5 3-1.800 6-1.800 9-.5v13c-3-1.300-6-1.300-9 .5-3-1.800-6-1.800-9-.5z"/><path d="M12 6v13"/></symbol>
+ <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="14" rx="2.500"/><circle cx="9" cy="10" r="1.500"/><path d="m4 17 5-4 3 2.500 3.500-3.500 5 4.500"/></symbol>
+ <symbol id="i-stamp" viewBox="0 0 24 24"><path d="M5 20h14M6 16.500h12V14a2 2 0 0 0-2-2h-2.500l.8-5a2.400 2.400 0 1 0-4.600 0l.8 5H8a2 2 0 0 0-2 2z"/></symbol>
+ <symbol id="i-send" viewBox="0 0 24 24"><path d="M20 4 3 11l7 2.500L12.500 21z"/><path d="m10 13.500 4-4"/></symbol>
+ <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.500"/><path d="m11.200 11.800 8.300-8.300M16 7l3 3"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M5 20h14"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500v5.500M12 16.200v.3"/></symbol>
+</svg>
+
+<header class="hero"><div class="hero-in">
+  <img class="logo" src="assets/logo.png" alt="بيان">
+  <span class="sep" aria-hidden="true"></span>
+  <div><h1>عقد مشروع بيان</h1><p>لتعليم الصغار قراءة القرآن الكريم</p></div>
+</div></header>
+
+<div class="shell">
+<nav class="tabs" aria-label="أقسام العقد"><div class="tabs-h">أقسام العقد</div><div class="tabs-in" id="tabs" role="tablist"></div></nav>
+<main class="wrap">
+
+ <section class="block" id="gate" hidden>
+  <div class="block-h"><div class="dom"><svg class="ic"><use href="#i-key"/></svg></div><h2>كود الجهة<small>يصل الكود من إدارة بيان إلى كل جهة متعاقدة</small></h2></div>
+  <div class="block-b"><div class="f" id="codeF"><label for="code">الكود (8 أرقام)</label><div class="code-row"><input id="code" inputmode="numeric" dir="ltr" maxlength="8" autocomplete="off" placeholder="––––––––"><button type="button" class="btn p" id="bCode"><span>دخول</span></button></div><span class="hint" id="codeMsg" role="status"></span></div></div>
+ </section>
+ <div class="pane" data-pane="info">
+  <section class="block">
+   <div class="block-h"><div class="dom"><svg class="ic"><use href="#i-org"/></svg></div><h2>الطرف الأول<small>بيانات ثابتة في العقد</small></h2></div>
+   <div class="block-b party"><img src="assets/gheras.png" alt="جمعية غراس لتنمية الطفل"><p id="p1Text"></p></div>
+  </section>
+  <section class="block">
+   <div class="block-h"><div class="dom t"><svg class="ic"><use href="#i-info"/></svg></div><h2>الطرف الثاني<small>تُكتب البيانات كما هي في الترخيص الرسمي</small></h2></div>
+   <div class="block-b"><div class="grid" id="g2"></div></div>
+  </section>
+  <section class="block">
+   <div class="block-h"><div class="dom"><svg class="ic"><use href="#i-cal"/></svg></div><h2>تاريخ العقد ومدته</h2></div>
+   <div class="block-b"><div class="grid" id="g3"></div>
+    <div class="warn" id="termWarn" hidden><svg class="ic"><use href="#i-alert"/></svg><span>جدول «نطاق المشروع» في العقد محدد بالفصل الثاني 1448هـ والفصل الأول 1449هـ، وبداية المدة المختارة هنا تختلف عنه. يُراجَع ذلك مع إدارة بيان قبل التوقيع.</span></div></div>
+  </section>
+  <div class="pager"><button type="button" class="btn p nx" data-go="terms">التالي: بنود العقد ←</button></div>
+ </div>
+
+ <div class="pane" data-pane="terms">
+  <section class="block">
+   <div class="block-h"><div class="dom"><svg class="ic"><use href="#i-terms"/></svg></div><h2>بنود العقد<small>تظهر بيانات الطرف الثاني في مواضعها من النص مباشرة</small></h2></div>
+   <div class="scr"><div class="ct" id="scr"></div></div>
+   <label class="ack" id="ackL"><input type="checkbox" id="ack"><span>اطّلعت على بنود العقد كاملة، وأوافق عليها بصفتي ممثل الطرف الثاني.</span></label>
+  </section>
+  <div class="pager"><button type="button" class="btn g" data-go="info">→ بيانات العقد</button><button type="button" class="btn p nx" data-go="sign">التالي: التوقيع ←</button></div>
+ </div>
+
+ <div class="pane" data-pane="sign">
+  <section class="block">
+   <div class="block-h"><div class="dom"><svg class="ic"><use href="#i-info"/></svg></div><h2>مراجعة أخيرة<small>أي تعديل على البيانات بعد التوقيع يمسح التوقيع</small></h2></div>
+   <div class="block-b"><div class="rows" id="rows"></div></div>
+  </section>
+  <section class="block">
+   <div class="block-h"><div class="dom t"><svg class="ic"><use href="#i-sign"/></svg></div><h2>توقيع الطرف الثاني وختمه</h2></div>
+   <div class="block-b"><div class="sigs">
+     <div><span class="lbl">التوقيع<span class="req">*</span></span>
+      <div class="sig-box" id="sigBox"><canvas id="sigC" aria-label="مربع التوقيع"></canvas><span class="sig-ph">يُرسم التوقيع هنا بالإصبع أو الفأرة</span></div>
+      <div class="sig-tools"><span id="sigWho"></span><button type="button" class="lnk" id="sigClr">مسح التوقيع</button></div></div>
+     <div><span class="lbl">الختم (اختياري)</span>
+      <div class="up stamp"><div class="pv" id="pv_stamp"></div><div class="tx">صورة الختم، ويمكن الختم على النسخة المطبوعة</div></div>
+      <div class="sig-tools"><button type="button" class="lnk" style="color:var(--teal)" data-pick="stamp">اختيار صورة الختم</button><button type="button" class="lnk" data-unpick="stamp" hidden>حذف</button></div></div>
+   </div></div>
+  </section>
+  <section class="block">
+   <div class="block-h"><div class="dom r"><svg class="ic"><use href="#i-send"/></svg></div><h2>اعتماد العقد<small>يُرسل إلى إدارة بيان لاستكمال توقيع الطرف الأول وختمه</small></h2></div>
+   <div class="block-b">
+    <div class="fin-row"><b class="done-msg" id="sent" hidden></b>
+     <button type="button" class="btn p" id="bSend"><svg class="ic"><use href="#i-send"/></svg><span>اعتماد العقد وإرساله</span></button>
+     <button type="button" class="btn g" id="bPdf"><svg class="ic"><use href="#i-down"/></svg><span>تحميل العقد PDF</span></button></div>
+    <p class="note" style="margin:14px 0 0">تُحفظ البيانات على هذا الجهاز فقط حتى الإرسال. <button type="button" class="lnk" id="bClear">مسح البيانات من الجهاز</button></p>
+   </div>
+  </section>
+  <div class="pager"><button type="button" class="btn g" data-go="terms">→ بنود العقد</button></div>
+ </div>
+</main></div>
+
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+<div class="mdlg" id="fin" hidden><div class="mdlg-in" role="dialog" aria-modal="true" aria-labelledby="finT"><img src="assets/logo.png" alt=""><h3 id="finT"></h3><ol class="steps" id="finSteps"></ol><small id="finMsg"></small><div class="mdlg-act" id="finAct"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="rep" aria-hidden="true"></div>
+
+<script>
+/* رابط خادم استلام العقود في حساب بيان */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3rQhR-ohPUf0o71KhRLATaHfsy6djL9I2l-CtqPSRWSpMmUrbbLPkTWvUJpTtJHpI/exec";
+const KEY = "bayan-project-contract-v1";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const digits = v => String(v||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+const todayISO = () => new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Riyadh"});
+function hijri(iso){ try{ const p=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{year:"numeric",month:"numeric",day:"numeric",timeZone:"UTC"}).formatToParts(new Date(iso+"T12:00:00Z")); const g=t=>p.find(x=>x.type===t).value.replace(/\D/g,""); return [g("day"),g("month"),g("year")]; }catch(e){ return null; } }
+
+const F2=[
+ ["name","اسم الجهة كاملاً","text","مثال: جمعية … الأهلية",1],
+ ["reg","جهة التسجيل","text",""],
+ ["lic","رقم الترخيص","num",""],
+ ["addr","العنوان الكامل","text","المدينة – الحي – الرمز البريدي",1],
+ ["uni","الرقم الموحد","num",""],
+ ["email","البريد الإلكتروني","email","name@example.org"],
+ ["rep","اسم ممثل الجهة","rep",""],
+ ["title","صفته","text",""],
+];
+const F3=[
+ ["city","مدينة إبرام العقد","text",""],
+ ["date","تاريخ العقد (ميلادي)","date",""],
+ ["term","يبدأ من الفصل الدراسي","sel",["الأول","الثاني"]],
+ ["year","لعام (هـ)","sel",["1448","1449","1450"]],
+];
+const blank=()=>({d:{reg:"المركز الوطني لتنمية القطاع غير الربحي",hon:"الأستاذ",title:"الرئيس التنفيذي",city:"الرياض",date:todayISO(),term:"الثاني",year:"1448"},logo:"",stamp:"",sig:"",ack:false,sent:"",code:""});
+let S=blank(), showMiss=false;
+try{ const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.d){ S=Object.assign(blank(),s); S.d=Object.assign(blank().d,s.d); } }catch(e){}
+const persist=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
+
+/* ---------- نص العقد ---------- */
+const fem=()=>/ة$/.test(S.d.hon);
+const ltr=t=>`<bdi dir="ltr">${t}</bdi>`;
+const V=(k,dots="....................",l)=>{ const v=String(S.d[k]||"").trim(); return v?`<span class="v">${l?ltr(esc(v)):esc(v)}</span>`:`<span class="e">${dots}</span>`; };
+function dateH(){ const h=S.d.date&&hijri(S.d.date); return h?`<span class="v nw">${h.join(" / ")}</span> هـ`:`<span class="e">...... / ...... / ......14</span> هـ`; }
+function dateG(){ if(!S.d.date) return `<span class="e">...... / ...... / .....20</span> م`; const [y,m,d]=S.d.date.split("-").map(Number); return `<span class="v nw">${d} / ${m} / ${y}</span> م`; }
+const P1=`جمعية غراس لتنمية الطفل المسجلة بالمركز الوطني لتنمية القطاع غير الربحي بترخيص رقم: 1198، وعنوانها: الرياض – حي السويدي الغربي – 12991، رقم الجوال: ${ltr("0555432555")}، البريد الإلكتروني: ${ltr("info@gheras.sa")}، ويمثلها الأستاذ/ عمر بن سعد آل الشيخ بصفته الرئيس التنفيذي`;
+const P2=()=>`${V("name")} المسجلة ${String(S.d.reg||"").trim()?`<span class="v">ب${esc(S.d.reg.trim())}</span>`:`<span class="e">ب....................</span>`} بترخيص رقم: ${V("lic","..........",1)}، وعنوانها: ${V("addr")}، الرقم الموحد: ${V("uni","..........",1)}، البريد الإلكتروني: ${V("email","....................",1)}، ويمثلها ${esc(S.d.hon)}/ ${V("rep")} ${fem()?"بصفتها":"بصفته"} ${V("title")}`;
+const ref=n=>`، <span class="em">ويشار إليها في هذا العقد بـ«الطرف ${n}».</span>`;
+const N=a=>a.map((t,i)=>`<div class="li"><b>${i+1}.</b><span>${t}</span></div>`);
+const B=t=>`<div class="li"><b>•</b><span>${t}</span></div>`;
+const TERMS=()=>`<div class="terms"><div class="h h1">الفصل الدراسي الثاني ( 1448 هـ )</div><div class="h h2">الفصل الدراسي الأول ( 1449 هـ )</div><div class="c c1">${B("تدريب وتأهيل المعلمين والمعلمات وفق معايير الترشيح.")}${B("إجراء زيارتين إشرافية على التطبيق لكل حلقة/فصل مرشح")}${B("توفير 15 كتاباً دراسياً لكل حلقة/فصل، مع الوسيلة التعليمية.")}</div><div class="c c2">${B("إجراء زيارتين إشرافية على التطبيق لكل حلقة/فصل مرشح")}${B("توفير 15 كتاباً دراسياً لكل حلقة/فصل، مع الوسيلة التعليمية.")}</div></div>`;
+/* كل بند: [الترتيب، العنوان، الأيقونة، الفقرات] */
+const ARTS=()=>[
+ ["تمهيد","خلفية التعاقد","book",[
+  `<p>حيث إن الطرف الأول من الجمعيات الأهلية المتخصصة في تنمية الطفل في مجالات الحياة، ولديه الخبرة في تقديم برامج نوعية لتعليم الناشئة القراءة والكتابة وتأهيل المعلمين في هذا المجال، وحيث إن الطرف الثاني يسعى إلى تقديم برامج متخصصة في تعليم الصغار وتأهيل المعلمين لتقديم تلك البرامج في المساجد والمدارس النسائية التابعة له، بما يسهم في الرقي بالمخرجات التعليمية وتعليم الصغار قراءة القرآن وتأهيلهم لبرامج الحفظ؛ فقد التقت رغبة الطرفين بالتعاقد وفق البنود الواردة في هذا العقد.</p>`,
+  `<p>وقد أقرّ الطرفان بكمال وسلامة إرادتهما وأهليتهما المعتبرة شرعاً ونظاماً للتعاقد، وبموجبه يقرّان بصحة توقيعهما على هذا العقد، واتفقا على ما يلي:</p>`]],
+ ["أولاً","التمهيد","terms",[`<p>يُعدّ التمهيد السابق جزءاً لا يتجزأ من هذا العقد ومكمّلاً للنصوص الواردة فيه.</p>`]],
+ ["ثانياً","أهداف البرنامج","goal",[`<p>يكون الغرض من إقامة برنامج (بيان لتعليم الصغار قراءة القرآن) تحقيق الأهداف التالية:</p>`,...N([
+  "العمل على تأهيل المعلمين لتطبيق البرنامج.","الإشراف الفني على تطبيق برنامج بيان في المساجد والمدارس التابعة للطرف الثاني.","تنمية مهارة قراءة القرآن لدى الناشئة، وتهيئة الصغار لبرامج حفظ القرآن."])]],
+ ["ثالثاً","نطاق المشروع","map",[
+  B("يُطبَّق البرنامج في الحلقات والمجمعات القرآنية والتعليمية والمدارس النسائية التابعة للطرف الثاني بمدينة الرياض، والتي تم ترشيحها للاستفادة من المشروع وفق معايير الترشيح المتفق عليها."),
+  B("عدد الحلقات والفصول المشمولة في التعاقد: حسب الاتفاق عبر البريد الإلكتروني، لمدة فصلين دراسيين (ولا يمنع ذلك من وجود أكثر من حلقة أو فصل في المسجد أو المدرسة)، ويشمل ذلك ما يلي:"),TERMS()]],
+ ["رابعاً","مدة العقد","cal",[`<p>تكون مدة العقد (فصلين دراسيين) تبدأ من الفصل الدراسي ${V("term","..............")} لعام ${V("year",".......14")} هـ، ولا تشمل الفصل الصيفي.</p>`]],
+ ["خامساً","التزامات وحقوق الطرفين","both",N(["يلتزم الطرفان ببذل العناية اللازمة لإنجاح البرنامج وتحقيق أهدافه.","يلتزم كل طرف بتعيين مدير للمشروع وفقاً لرؤيته المحققة للأهداف المشتركة، وللإشراف على إنجاح البرنامج."])],
+ ["سادساً","أدوار ومهام الطرف الأول","task",N(["الإشراف الفني على تطبيق البرنامج وضمان جودة التعليم لدى الطرف الثاني، من خلال تنفيذ زيارتين ميدانيتين في كل فصل دراسي لجميع الحلقات والفصول المطبقة للبرنامج.","تأهيل المعلمين لتطبيق البرنامج من خلال برنامج تدريبي مكثف، وإجراء اختبارات تحريرية وشفوية.","تقديم الدعم والمساندة للمعلمين ومؤازرتهم في العملية التعليمية.","تسليم الكتب والخطط الدراسية إلى الطرف الثاني بمعدل 15 كتاباً للحلقة الواحدة في الفصل الدراسي الواحد.","توفير وسيلة تعليمية لكل حلقة حسب المستوى التعليمي."])],
+ ["سابعاً","أدوار ومهام الطرف الثاني","task",N(["تعريف الميدان والجهات المطبقة بالبرنامج وتسويقه لهم.","تحفيز الميدان ودعمه للانضمام إلى البرنامج.","ترشيح المساجد أو المدارس لتطبيق البرنامج وفق معايير الترشيح، مع تزويد الطرف الأول ببياناتها.","الإشراف على ترشيح الميدان لمعلمين مناسبين لتطبيق البرنامج، وتزويد الطرف الأول ببياناتهم.","تسهيل تواصل الطرف الأول مع الميدان وتذليل العقبات في الوصول إليه، مع فتح قنوات تواصل مباشرة.","الالتزام بضمان تطبيق البرنامج لدى مجمعاته ومدارسه المرشحة خلال مدة الشراكة.","السعي إلى توطين البرنامج لدى جهاته بعد انتهاء الشراكة."])],
+ ["ثامناً","قيمة العقد","val",[`<p>تكلفة تنفيذ البرنامج ضمن هذا العقد مدفوعة من قِبَل الطرف الأول، وفي حال رغبة الطرف الثاني في زيادة حلقات خارج نطاق الشراكة فتُحتسب التكلفة وفق باقات البرنامج المعتمدة والمنشورة على متجر جمعية غراس.</p>`]],
+ ["تاسعاً","انتهاء العقد أو فسخه","end",[`<p>ينتهي هذا العقد أو يُفسخ في الحالات التالية:</p>`,...N(["بتنفيذ البرنامج وتحقيق أهدافه المذكورة خلال الفصلين الدراسيين المذكورين.","باتفاق الطرفين على إنهائه قبل اكتمال تنفيذ البرنامج، شريطة أن تكون اتفاقية إنهاء التعاقد خطية وموقعة من الطرفين."])]],
+ ["عاشراً","أحكام عامة","law",N(["الالتزام بما ورد في هذا العقد من شروط وأحكام والعمل بموجبها.","اللغة العربية هي اللغة المعتمدة في تفسير العقد وتنفيذه.","التقويم المعتمد في هذا العقد هو التقويم الميلادي، مع الإشارة إلى التاريخ الهجري.","الأصل في هذه الاتفاقية التقيد بأنظمة المركز الوطني لتنمية القطاع غير الربحي والجهة المشرفة فنياً، ويحرص الطرف الأول على تحقيق متطلباتهم في سبيل إنجاح هذه الاتفاقية.","في حال نشوء خلاف بين الطرفين – لا قدّر الله – حول تنفيذ هذا العقد، فيُحل بالطرق الودية، فإن تعذّر ذلك فيُحل عن طريق الجهات المختصة في مدينة الرياض.","تكون جميع الإخطارات والمراسلات والمطالبات والبيانات المتعلقة بهذا العقد عبر العناوين الموضحة في صدره، ويلتزم كل طرف بإشعار الطرف الآخر بعناوينه الجديدة في حال تغيير أيٍّ منها."])],
+ ["الحادي عشر","نسخ العقد","copy",[`<p>حُرِّر هذا العقد من نسختين أصليتين، واستلم كل طرف نسخة منها للعمل بموجبها.</p>`]],
+];
+const INTRO=()=>[`<p>الحمد لله رب العالمين، والصلاة والسلام على رسوله النبي الأمين وآله وصحبه ومن تبعهم بإحسان إلى يوم الدين، أما بعد:</p>`,
+ `<p>فقد تم الاتفاق في مدينة ( ${V("city")} ) بتاريخ ${dateH()} الموافق ${dateG()} بين كلٍّ من:</p>`,
+ `<div class="pbox"><h4>الطرف الأول</h4><p>${P1}${ref("الأول")}</p></div>`,
+ `<div class="pbox b"><h4>الطرف الثاني</h4><p>${P2()}${ref("الثاني")}</p></div>`];
+const head=(a,ic)=>`<div class="art-h">${ic?`<span class="aic"><svg class="ic"><use href="#i-${a[2]}"/></svg></span>`:""}<i>${a[0]}</i><s></s><span>${a[1]}</span></div>`;
+function renderScreen(){ $("#scr").innerHTML=INTRO().join("")+ARTS().map(a=>`<div class="art">${head(a,1)}${a[3].join("")}</div>`).join("")+`<p class="em" style="text-align:center;margin:18px 0">والله ولي التوفيق،،</p>`; }
+
+/* ---------- الحقول ---------- */
+const err={email:"يُكتب بريد صحيح مثل name@example.org",lic:"يُكتب رقم الترخيص بالأرقام",uni:"يُكتب الرقم الموحد بالأرقام"};
+function field([k,l,t,x,full]){
+  const v=esc(S.d[k]||""), id="i_"+k; let c;
+  if(t==="sel") c=`<select id="${id}" data-k="${k}">${x.map(o=>`<option ${o===S.d[k]?"selected":""}>${o}</option>`).join("")}</select>`;
+  else if(t==="rep") c=`<div class="two"><select data-k="hon" aria-label="اللقب">${["الأستاذ","الأستاذة","الدكتور","الدكتورة","الشيخ","المهندس","المهندسة"].map(o=>`<option ${o===S.d.hon?"selected":""}>${o}</option>`).join("")}</select><input id="${id}" data-k="${k}" value="${v}" autocomplete="name"></div>`;
+  else c=`<input id="${id}" data-k="${k}" value="${v}" ${t==="date"?'type="date"':t==="email"?'type="email" dir="ltr" autocomplete="email"':t==="num"?'inputmode="numeric" dir="ltr"':""} ${x?`placeholder="${esc(x)}"`:""}>`;
+  return `<div class="f ${full?"full":""}" data-f="${k}"><label for="${id}">${l}<span class="req" aria-hidden="true">*</span></label>${c}${t==="date"?'<span class="hint" id="hij"></span>':""}<span class="err">${err[k]||"هذا الحقل مطلوب"}</span></div>`;
+}
+const upBox=`<div class="f full"><span class="lbl">شعار الجهة (اختياري)</span><div class="up"><div class="pv" id="pv_logo"></div><div class="tx">يظهر في غلاف العقد. PNG أو JPG</div><button type="button" class="btn g" data-pick="logo">اختيار الشعار</button><button type="button" class="lnk" data-unpick="logo" hidden>حذف</button></div></div>`;
+function renderForm(){ $("#g2").innerHTML=F2.map(field).join("")+upBox; $("#g3").innerHTML=F3.map(field).join(""); $("#p1Text").innerHTML=P1+"."; $("#ack").checked=S.ack; }
+const LAB=Object.fromEntries([...F2,...F3].map(f=>[f[0],f[1]]));
+function bad(k){ const v=String(S.d[k]||"").trim(); if(!v) return true; if(k==="email") return !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); if(k==="lic"||k==="uni") return !/^\d+$/.test(v); return false; }
+/* كود الجهة: يُتحقق منه لدى خادم بيان، ويُعاد التحقق عند الإرسال */
+let OPEN=!SCRIPT_URL;
+const post=o=>fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(r=>r.json());
+function gate(){ document.body.classList.toggle("gated",!OPEN); $("#gate").hidden=OPEN; }
+async function checkCode(){
+  const c=digits($("#code").value).replace(/\D/g,""), m=$("#codeMsg"), f=$("#codeF"), b=$("#bCode"); $("#code").value=c; f.classList.remove("miss");
+  if(c.length!==8){ f.classList.add("miss"); m.textContent="الكود مكوّن من 8 أرقام"; $("#code").focus(); return; }
+  b.disabled=true; m.textContent="جارٍ التحقق…"; let j=null; try{ j=await post({action:"who",code:c}); }catch(e){} b.disabled=false;
+  if(j&&j.ok){ if(S.code!==c){ const o=S.d.name; S.code=c; if(!o){ S.d.name=j.name; $("#i_name").value=j.name; } } OPEN=true; m.textContent=""; gate(); update(); show(CUR,true); return; }
+  f.classList.add("miss"); m.textContent=!j||j.error==="server"?"تعذّر التحقق الآن. تُعاد المحاولة بعد التأكد من الاتصال":j.error==="wait"?"محاولات كثيرة. تُعاد المحاولة بعد 10 دقائق":"الكود غير صحيح أو موقوف. يُطلب الكود الصحيح من إدارة بيان";
+}
+$("#bCode").onclick=checkCode; $("#code").addEventListener("keydown",e=>{ if(e.key==="Enter") checkCode(); });
+const missing=()=>Object.keys(LAB).filter(bad);
+
+/* ---------- الصور ---------- */
+let pick="";
+function pics(){ [["logo","img"],["stamp","stamp"]].forEach(([k,i])=>{ $("#pv_"+k).innerHTML=S[k]?`<img src="${S[k]}" alt="">`:`<svg class="ic"><use href="#i-${i}"/></svg>`; $(`[data-unpick="${k}"]`).hidden=!S[k]; }); }
+$("#file").onchange=e=>{ const f=e.target.files[0]; e.target.value=""; if(!f) return; const u=URL.createObjectURL(f), im=new Image();
+  im.onload=()=>{ const s=Math.min(1,600/Math.max(im.width,im.height)), c=document.createElement("canvas"); c.width=Math.max(1,Math.round(im.width*s)); c.height=Math.max(1,Math.round(im.height*s)); c.getContext("2d").drawImage(im,0,0,c.width,c.height); S[pick]=c.toDataURL("image/png"); URL.revokeObjectURL(u); if(pick==="logo") changed(); pics(); update(); };
+  im.onerror=()=>{ URL.revokeObjectURL(u); toast("تعذّر فتح الصورة. تُستخدم صورة بصيغة PNG أو JPG"); }; im.src=u; };
+
+/* ---------- التوقيع ---------- */
+const cv=$("#sigC"); let cx=null, draw=false, last=null;
+function sigSize(){ const r=cv.getBoundingClientRect(), d=window.devicePixelRatio||1; if(!r.width) return; cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d); cx=cv.getContext("2d"); cx.setTransform(d,0,0,d,0,0); cx.lineWidth=2.4; cx.lineCap=cx.lineJoin="round"; cx.strokeStyle=cx.fillStyle="#24385F";
+  if(S.sig){ const im=new Image(); im.onload=()=>{ const k=Math.min(r.width/im.width,r.height/im.height); cx.drawImage(im,(r.width-im.width*k)/2,(r.height-im.height*k)/2,im.width*k,im.height*k); }; im.src=S.sig; } }
+const pt=e=>{ const r=cv.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; };
+cv.addEventListener("pointerdown",e=>{ if(!cx) sigSize(); draw=true; last=pt(e); try{cv.setPointerCapture(e.pointerId);}catch(_){} cx.beginPath(); cx.arc(last.x,last.y,1.1,0,7); cx.fill(); $("#sigBox").classList.add("has"); e.preventDefault(); });
+cv.addEventListener("pointermove",e=>{ if(!draw) return; const p=pt(e); cx.beginPath(); cx.moveTo(last.x,last.y); cx.lineTo(p.x,p.y); cx.stroke(); last=p; });
+["pointerup","pointercancel"].forEach(v=>cv.addEventListener(v,()=>{ if(!draw) return; draw=false; S.sig=cv.toDataURL("image/png"); S.sigT=trimSig(); S.sent=""; update(); }));
+/* قص الفراغ حول التوقيع ليظهر بحجم مناسب في العقد */
+function trimSig(){ const w=cv.width,h=cv.height,a=cx.getImageData(0,0,w,h).data; let x0=w,y0=h,x1=0,y1=0; for(let y=0;y<h;y++) for(let x=0;x<w;x++) if(a[(y*w+x)*4+3]>8){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; } if(x1<x0) return ""; const c=document.createElement("canvas"); c.width=x1-x0+1; c.height=y1-y0+1; c.getContext("2d").drawImage(cv,-x0,-y0); return c.toDataURL("image/png"); }
+function clearSig(){ S.sig=S.sigT=""; if(cx) cx.clearRect(0,0,cv.width,cv.height); }
+$("#sigClr").onclick=()=>{ clearSig(); S.sent=""; update(); };
+/* أي تغيير في بيانات العقد بعد التوقيع يلغي التوقيع والموافقة */
+function changed(){ S.sent=""; SUB=""; const had=S.sig||S.ack; clearSig(); S.ack=false; $("#ack").checked=false; if(had) toast("تغيّرت بيانات العقد؛ تلزم الموافقة والتوقيع من جديد",4500); }
+
+/* ---------- التحديث والتنقل ---------- */
+const TABS=[["info","بيانات العقد"],["terms","بنود العقد"],["sign","التوقيع والاعتماد"]]; let CUR="info";
+$("#tabs").innerHTML=TABS.map(([k,t])=>`<button type="button" class="tab" role="tab" data-go="${k}" data-tab="${k}"><span class="tl"><svg class="ic"><use href="#i-${k}"/></svg></span><span><b>${t}</b><small data-ts="${k}"></small></span></button>`).join("");
+const setTab=(k,t,ok)=>{ const e=$(`[data-ts="${k}"]`); e.textContent=t; e.classList.toggle("ok",!!ok); };
+function update(){
+  const m=missing();
+  setTab("info",m.length?`المتبقي: ${m.length}`:"مكتملة ✓",!m.length); setTab("terms",S.ack?"تمت الموافقة ✓":"بانتظار الموافقة",S.ack); setTab("sign",S.sig?"تم التوقيع ✓":"بانتظار التوقيع",S.sig);
+  $('[data-tab="sign"]').classList.toggle("lock",!!m.length||!S.ack);
+  $$(".f[data-f]").forEach(f=>f.classList.toggle("miss",showMiss&&m.includes(f.dataset.f)));
+  const h=S.d.date&&hijri(S.d.date); $("#hij").textContent=h?`الموافق ${h.join(" / ")} هـ (أم القرى)`:"";
+  $("#termWarn").hidden=S.d.term==="الثاني"&&S.d.year==="1448";
+  $("#sigBox").classList.toggle("has",!!S.sig); if(S.sig) $("#sigBox").classList.remove("miss"); if(S.ack) $("#ackL").classList.remove("miss");
+  $("#sigWho").textContent=S.sig?`${S.d.hon}/ ${S.d.rep||""}`:""; $("#sent").hidden=!S.sent; $("#bSend").hidden=!!S.sent; $("#sent").textContent=S.sent?`✓ وصل العقد إلى إدارة بيان. رقم المرجع: ${S.sent}`:"";
+  const H=h?h.join(" / ")+" هـ":"", rows=[["الجهة",S.d.name],["رقم الترخيص",S.d.lic],["جهة التسجيل",S.d.reg],["الرقم الموحد",S.d.uni],["ممثل الجهة",S.d.rep&&`${S.d.hon}/ ${S.d.rep}`],["صفته",S.d.title],["البريد الإلكتروني",S.d.email],["العنوان",S.d.addr],["تاريخ العقد",S.d.date&&`${S.d.date.split("-").map(Number).reverse().join(" / ")} م – ${H}`],["بداية المدة",`الفصل ${S.d.term} ${S.d.year}هـ`]];
+  $("#rows").innerHTML=rows.map(([l,v])=>`<div><span>${l}</span><b>${esc(v||"—")}</b></div>`).join("");
+  renderScreen(); persist();
+}
+function show(k,scroll){ CUR=k; $$(".pane").forEach(p=>p.classList.toggle("on",p.dataset.pane===k)); $$(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===k)); try{history.replaceState(null,"","#"+k);}catch(e){} if(scroll) scrollTo({top:0,behavior:"smooth"}); if(k==="sign") requestAnimationFrame(sigSize); }
+function needInfo(){ const m=missing(); if(!m.length) return false; showMiss=true; update(); show("info"); toast(`حقول تحتاج إلى استكمال: ${m.length}`); const el=$("#i_"+m[0]); el.focus({preventScroll:true}); el.scrollIntoView({block:"center",behavior:"smooth"}); return true; }
+function needAck(){ if(S.ack) return false; show("terms"); $("#ackL").classList.add("miss"); $("#ackL").scrollIntoView({block:"center",behavior:"smooth"}); toast("تلزم الموافقة على بنود العقد أولاً"); return true; }
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]"); if(g){ const k=g.dataset.go; if(!OPEN){ $("#code").focus(); toast("يُكتب كود الجهة أولاً"); return; } if(k==="sign"&&(needInfo()||needAck())) return; show(k,true); return; }
+  const p=e.target.closest("[data-pick]"); if(p){ pick=p.dataset.pick; $("#file").click(); return; }
+  const u=e.target.closest("[data-unpick]"); if(u){ S[u.dataset.unpick]=""; if(u.dataset.unpick==="logo") changed(); pics(); update(); }
+});
+function onField(e){ const k=e.target.dataset.k; if(!k) return; let v=e.target.value; if(k==="lic"||k==="uni"){ v=digits(v); if(v!==e.target.value) e.target.value=v; } if(v===S.d[k]) return; S.d[k]=v; if(S.sig||S.ack||S.sent) changed(); update(); }
+document.addEventListener("input",onField); document.addEventListener("change",onField);
+$("#ack").onchange=e=>{ S.ack=e.target.checked; if(!S.ack){ clearSig(); S.sent=""; } update(); };
+addEventListener("resize",()=>{ if(CUR==="sign") sigSize(); });
+function toast(m,ms=3400){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),ms); }
+function dialog(t,steps,msg,acts=[]){ $("#finT").textContent=t; $("#finSteps").innerHTML=steps.map(s=>`<li><i></i>${s}</li>`).join(""); $("#finMsg").textContent=msg; acts_(acts); $("#fin").hidden=false; }
+function acts_(a){ $("#finAct").innerHTML=""; a.forEach(([l,c,f])=>{ const b=document.createElement("button"); b.type="button"; b.className="btn "+c; b.textContent=l; b.onclick=f; $("#finAct").appendChild(b); }); const b=$("#finAct button"); if(b) b.focus(); }
+const step=(i,c)=>{ $$("#finSteps li")[i].className=c; }, closeD=()=>{ $("#fin").hidden=true; };
+$("#bClear").onclick=()=>dialog("مسح بيانات العقد؟",[],"تُمسح البيانات والتوقيع والصور من هذا الجهاز، ولا يمكن استرجاعها.",[["إلغاء","g",closeD],["مسح البيانات","p",()=>{ try{localStorage.removeItem(KEY);}catch(e){} S=blank(); showMiss=false; clearSig(); OPEN=!SCRIPT_URL; $("#code").value=""; gate(); closeD(); renderForm(); pics(); update(); show("info",true); }]]);
+
+/* ---------- ملف العقد PDF ---------- */
+function page(body){ const p=document.createElement("div"); p.className="pg"; const h=S.d.date&&hijri(S.d.date);
+  p.innerHTML=`<div class="pg-h"><img src="${LOGO}" alt=""><div class="m"><div><b>الرقم:</b><span>....................................</span></div><div><b>التاريخ:</b><span>${h?h.join(" / ")+" هـ":""}</span></div><div><b>الموضوع:</b><span>عقد مشروع بيان</span></div></div></div><div class="pg-bar"><i></i><i></i><i></i></div><div class="pg-b ct">${body||""}</div><div class="pg-f"><span>جمعية غراس لتنمية الطفل – ترخيص رقم 1198</span><span class="no"></span><span dir="ltr">info@gheras.sa | 0555432555</span></div>`; $("#rep").appendChild(p); return p.querySelector(".pg-b"); }
+const LOGO=$(".logo").src, GLOGO=$(".party img").src;
+function buildPages(){
+  $("#rep").innerHTML="";
+  page(`<div class="cov"><p class="s">تفعيل برنامج بيان لتعليم الصغار قراءة القرآن الكريم</p><img class="lg" src="${LOGO}" alt=""><h1>عقد مشروع تعليمي</h1><div class="ln"></div><p>بين</p><div class="pair"><div><div class="hd">الطرف الأول</div><div class="bd"><b>جمعية غراس لتنمية الطفل</b><img src="${GLOGO}" alt=""></div></div><div><div class="hd">الطرف الثاني</div><div class="bd"><b>${V("name")}</b>${S.logo?`<img src="${S.logo}" alt="">`:""}</div></div></div><p class="dt">التاريخ: ${dateH()} &nbsp; الموافق ${dateG()}</p></div>`);
+  const sg=(c,n,name,rep,ti,sig,st)=>`<div class="cd ${c}"><div class="who"><small>الطرف ${n}</small><b>${name}</b></div><div class="rp"><b>${rep}</b><span>${ti}</span></div><div class="bx"><small>التوقيع</small><div class="sgn"><i></i>${sig?`<img src="${sig}" alt="">`:""}</div></div><div class="bx"><small>الختم</small><div class="stm">${st?`<img src="${st}" alt="">`:"<i></i>"}</div></div></div>`;
+  const blocks=[`<div><p class="t1">عقد مشروع (بيان)</p><p class="t2">لتعليم الصغار قراءة القرآن الكريم</p></div>`,...INTRO()];
+  ARTS().forEach(a=>{ blocks.push(`<div>${head(a)}${a[3][0]}</div>`,...a[3].slice(1)); });
+  blocks.push(`<div class="sg"><p style="text-align:center;font-family:var(--ttl);color:var(--navy);font-size:27px;line-height:1.5;margin:26px 0 22px">والله ولي التوفيق،،</p><div class="grid2">${sg("a","الأول","جمعية غراس لتنمية الطفل","الأستاذ/ عمر بن سعد آل الشيخ","الرئيس التنفيذي","","")}${sg("b","الثاني",V("name"),`${esc(S.d.hon)}/ ${V("rep")}`,V("title"),S.sigT||S.sig,S.stamp)}</div></div>`);
+  let b=page();
+  blocks.forEach(h=>{ const t=document.createElement("template"); t.innerHTML=h; const el=t.content.firstElementChild; b.appendChild(el); if(el.offsetTop+el.offsetHeight>b.clientHeight&&b.children.length>1){ b=page(); b.appendChild(el); } });
+  const P=$$("#rep .pg"); P.forEach((p,i)=>p.querySelector(".no").textContent=`صفحة ${i+1} من ${P.length}`); return P;
+}
+const loadJs=src=>new Promise((ok,no)=>{ const t=document.createElement("script"); t.src=src; t.onload=ok; t.onerror=no; document.head.appendChild(t); });
+async function makePdf(){
+  if(!window.html2canvas) await loadJs("vendor/html2canvas.min.js"); if(!window.jspdf) await loadJs("vendor/jspdf.umd.min.js");
+  await Promise.all([document.fonts.load('16px "TS Al-Burda"',"بيان"),document.fonts.load('400 16px "DIN Next Arabic"',"بيان"),document.fonts.load('500 16px "DIN Next Arabic"',"بيان")]);
+  buildPages(); await Promise.all($$("#rep img").map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;})));
+  const P=$$("#rep .pg"); const pdf=new jspdf.jsPDF({unit:"mm",format:"a4",compress:true}); pdf.setProperties({title:"عقد مشروع بيان",author:"برنامج بيان"});
+  try{ for(let i=0;i<P.length;i++){ const c=await html2canvas(P[i],{scale:2.6,backgroundColor:"#ffffff",logging:false,useCORS:true}); if(i) pdf.addPage(); pdf.addImage(c.toDataURL("image/jpeg",.93),"JPEG",0,0,210,297); } }
+  finally{ $("#rep").innerHTML=""; }
+  return pdf.output("datauristring");
+}
+const fileName=()=>`عقد مشروع بيان - ${(S.d.name||"").trim()} - ${S.d.date}`.replace(/[\\/:*?"<>|#%]+/g,"-")+".pdf";
+async function savePdf(uri){ const bin=atob(uri.split(",")[1]), u8=Uint8Array.from(bin,c=>c.charCodeAt(0)), name=fileName(), file=new File([u8],name,{type:"application/pdf"});
+  if(navigator.maxTouchPoints>0&&matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:name}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
+  const u=URL.createObjectURL(file), a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000); }
+function needSig(){ if(S.sig) return false; $("#sigBox").classList.add("miss"); $("#sigBox").scrollIntoView({block:"center",behavior:"smooth"}); toast("يلزم توقيع الطرف الثاني"); return true; }
+$("#bPdf").onclick=async e=>{ if(needInfo()||needAck()||needSig()) return; const b=e.currentTarget, s=b.querySelector("span"), t=s.textContent; b.disabled=true; s.textContent="جارٍ تجهيز الملف…"; try{ await savePdf(await makePdf()); }catch(x){ console.error(x); toast("تعذّر تجهيز الملف على هذا الجهاز"); } b.disabled=false; s.textContent=t; };
+$("#bSend").onclick=send;
+let SUB="";   /* معرّف المحاولة: يمنع تكرار العقد عند إعادة الإرسال */
+async function send(){
+  if(needInfo()||needAck()||needSig()) return;
+  dialog("جارٍ اعتماد العقد…",["تجهيز نسخة العقد","إرسال العقد إلى إدارة بيان"],"يُرجى إبقاء الصفحة مفتوحة حتى اكتمال الإرسال."); step(0,"run");
+  let pdf; try{ pdf=await makePdf(); }catch(x){ console.error(x); step(0,"fail"); $("#finMsg").textContent="تعذّر تجهيز ملف العقد على هذا الجهاز. البيانات محفوظة."; acts_([["إعادة المحاولة","p",send],["إغلاق","g",closeD]]); return; }
+  step(0,"done");
+  if(!SCRIPT_URL){ step(1,"skip"); $("#finT").textContent="نسخة معاينة"; $("#finMsg").textContent="العقد جاهز، ولم يُرسل إلى أي جهة لأن هذه نسخة معاينة. يمكن تحميل ملف العقد لمراجعته."; acts_([["تحميل العقد PDF","p",()=>savePdf(pdf)],["إغلاق","g",closeD]]); return; }
+  step(1,"run"); const id=SUB=SUB||"C"+Date.now().toString(36).toUpperCase(); let j=null;
+  try{ j=await post({id,code:S.code,data:S.d,hijri:(hijri(S.d.date)||[]).join("/"),ack:S.ack,pdf}); }catch(x){}
+  if(j&&(j.error==="code"||j.error==="wait")){ step(1,"fail"); $("#finT").textContent="تعذّر الإرسال"; $("#finMsg").textContent=j.error==="wait"?"الخدمة مشغولة. تُعاد المحاولة بعد 10 دقائق، والبيانات محفوظة.":"كود الجهة لم يعد فعّالاً. يُتواصل مع إدارة بيان، والبيانات محفوظة."; acts_([["إغلاق","g",closeD]]); return; }
+  if(!j||!j.ok){ step(1,"fail"); $("#finT").textContent="تعذّر الإرسال"; $("#finMsg").textContent="لم يصل العقد، والبيانات محفوظة على هذا الجهاز. تُعاد المحاولة بعد التحقق من الاتصال."; acts_([["إعادة المحاولة","p",send],["إغلاق","g",closeD]]); return; }
+  step(1,"done"); SUB=""; S.sent=j.ref; update(); $("#finT").textContent="تم اعتماد العقد"; $("#finMsg").textContent=`وصل العقد إلى إدارة بيان. رقم المرجع: ${j.ref}`; acts_([["تحميل العقد PDF","p",()=>savePdf(pdf)],["إغلاق","g",closeD]]);
+}
+renderForm(); pics(); update(); gate(); if(!OPEN&&S.code){ $("#code").value=S.code; checkCode(); } { const h=location.hash.slice(1); show(h==="terms"||(h==="sign"&&!missing().length&&S.ack)?h:"info"); }
+</script>
+<script>
+/* عدّاد الزيارات الداخلي لمواقع بيان. لا يعمل إلا في الموقع المنشور. */
+(function(){try{ if(location.hostname!=="bayan-sketch.github.io") return;
+  var S="aqd",U="https://script.google.com/macros/s/AKfycbyCt9wk_YR_YCJHGgwiOMhMdCdQTm_dE-wHOJN5EIgcj8gKOH4I92svdqyVxVJhZYLq/exec",K="vc_"+S;
+  try{if(sessionStorage.getItem(K))return;sessionStorage.setItem(K,"1")}catch(e){}
+  var q="?s="+S+"&c=1&u="+encodeURIComponent(location.origin+location.pathname),d=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Riyadh"});
+  try{if(localStorage.getItem(K)!==d){q+="&n=1";localStorage.setItem(K,d)}}catch(e){}
+  fetch(U+q).catch(function(){});
+}catch(e){}})();
+</script>
+</body>
+</html>
