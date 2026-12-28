@@ -328,6 +328,7 @@ section.block{background:#fff;border:1px solid var(--line);border-radius:var(--r
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="rep" aria-hidden="true"></div>
 
+<script src="last.js"></script>
 <script>
 /* رابط خادم استلام العقود في حساب بيان */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3rQhR-ohPUf0o71KhRLATaHfsy6djL9I2l-CtqPSRWSpMmUrbbLPkTWvUJpTtJHpI/exec";
@@ -526,9 +527,12 @@ async function send(){
   try{ j=await post({id,code:S.code,data:S.d,hijri:(hijri(S.d.date)||[]).join("/"),ack:S.ack,pdf}); }catch(x){}
   if(j&&(j.error==="code"||j.error==="wait")){ step(1,"fail"); $("#finT").textContent="تعذّر الإرسال"; $("#finMsg").textContent=j.error==="wait"?"الخدمة مشغولة. تُعاد المحاولة لاحقاً، والبيانات محفوظة.":"كود الجهة لم يعد فعّالاً. يُتواصل مع إدارة بيان، والبيانات محفوظة."; acts_([["إغلاق","g",closeD]]); return; }
   if(!j||!j.ok){ step(1,"fail"); $("#finT").textContent="تعذّر الإرسال"; $("#finMsg").textContent="لم يصل العقد، والبيانات محفوظة على هذا الجهاز. تُعاد المحاولة بعد التحقق من الاتصال."; acts_([["إعادة المحاولة","p",send],["إغلاق","g",closeD]]); return; }
-  step(1,"done"); SUB=""; S.sent=j.ref; update(); $("#finT").textContent="تم اعتماد العقد"; $("#finMsg").textContent=`وصل العقد إلى إدارة بيان. رقم المرجع: ${j.ref}`; acts_([["تحميل العقد PDF","p",()=>savePdf(pdf)],["إغلاق","g",closeD]]);
+  step(1,"done"); SUB="";
+  /* يُحفظ العقد لزر التحميل أعلى الصفحة، ثم تُفتح الصفحة من جديد فارغة. وإن تعذّر حفظه هنا تبقى رسالة الوصول بزر التحميل */
+  try{ await LAST.put({pdf,name:fileName(),label:(S.d.name||"").trim(),note:"رقم المرجع: "+j.ref}); $("#finT").textContent="تم اعتماد العقد"; $("#finMsg").textContent="وصل العقد إلى إدارة بيان."; await new Promise(r=>setTimeout(r,1200)); S=blank(); localStorage.removeItem(KEY); history.replaceState(null,"",location.pathname); location.reload(); return; }catch(x){}
+  S.sent=j.ref; update(); $("#finT").textContent="تم اعتماد العقد"; $("#finMsg").textContent=`وصل العقد إلى إدارة بيان. رقم المرجع: ${j.ref}`; acts_([["تحميل العقد PDF","p",()=>savePdf(pdf)],["إغلاق","g",closeD]]);
 }
-renderForm(); pics(); update(); gate(); if(!OPEN&&S.code){ $("#code").value=S.code; checkCode(); } { const h=location.hash.slice(1); show(h==="terms"||(h==="sign"&&!missing().length&&S.ack)?h:"info"); }
+LAST.init("aqd","العقد","تحميل العقد PDF"); renderForm(); pics(); update(); gate(); if(!OPEN&&S.code){ $("#code").value=S.code; checkCode(); } { const h=location.hash.slice(1); show(h==="terms"||(h==="sign"&&!missing().length&&S.ack)?h:"info"); }
 </script>
 <script>
 /* عدّاد الزيارات الداخلي لمواقع بيان. لا يعمل إلا في الموقع المنشور. */
