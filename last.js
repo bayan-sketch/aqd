@@ -12,9 +12,9 @@ window.LAST=(()=>{
     const u=URL.createObjectURL(file),a=document.createElement("a"); a.href=u; a.download=o.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000);
   }
   const CSS=`.last{max-width:1180px;margin:20px auto 0;padding:0 24px}.last[hidden]{display:none}
-.last-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:1.5px solid #457C8A;border-radius:14px;padding:12px 16px;color:#1F2B42}
-.last-in>div{flex:1;min-width:200px;line-height:1.6}.last-in small{display:block;color:#2F7A5B;font-size:13px;font-weight:600}.last-in b{color:#24385F}.last-in p{margin:4px 0 0;font-size:13.5px;color:#6A7487}.last-in p:empty{display:none}
-.last-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;background:#24385F;color:#fff;font:inherit;font-weight:600;padding:11px 18px;cursor:pointer}.last-b:hover{background:#1B2C4C}
+.last-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:1.5px solid #25B2C2;border-radius:14px;padding:12px 16px;color:#1F2B42}
+.last-in>div{flex:1;min-width:200px;line-height:1.6}.last-in small{display:block;color:#2F7A5B;font-size:13px;font-weight:600}.last-in b{color:#1C3B76}.last-in p{margin:4px 0 0;font-size:13.5px;color:#6A7487}.last-in p:empty{display:none}
+.last-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;background:#1C3B76;color:#fff;font:inherit;font-weight:600;padding:11px 18px;cursor:pointer}.last-b:hover{background:#142C5A}
 .last-b svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .last-x{border:0;background:none;color:#6A7487;font-size:22px;line-height:1;cursor:pointer;padding:10px}
 @media (max-width:900px){.last{padding:0 14px;margin:14px auto}}

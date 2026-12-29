@@ -3,19 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#24385F">
+<meta name="theme-color" content="#1C3B76">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="assets/favicon.png">
-<title>عقد مشروع بيان | بيان</title>
+<title>عقد مشروع بيان | جمعية غراس</title>
 <style>
 @font-face{font-family:"DIN Next Arabic";src:url("assets/din-regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"DIN Next Arabic";src:url("assets/din-medium.woff2") format("woff2");font-weight:500 700;font-display:swap}
-@font-face{font-family:"TS Al-Burda";src:url("assets/burda.woff2") format("woff2");font-display:swap}
 :root{
-  --navy:#24385F; --teal:#457C8A; --red:#C05648; --peach:#D89478;
-  --navy-t:#EAEEF5; --teal-t:#E6F0F2; --red-t:#F8E8E5; --peach-t:#FAEEE8;
+  --navy:#1C3B76; --teal:#25B2C2; --red:#DE4A52; --green:#71B741;
+  --navy-t:#E8EDF6; --teal-t:#E3F5F7; --red-t:#FCE9EA;
   --bg:#F3F5F9; --ink:#1F2B42; --muted:#5F6A7E; --line:#E1E6EE; --line2:#EEF1F6;
-  --ui:"DIN Next Arabic",system-ui,sans-serif; --ttl:"TS Al-Burda","DIN Next Arabic",sans-serif;
+  --ui:"DIN Next Arabic",system-ui,sans-serif; --ttl:var(--ui);
   --r-lg:20px; --r-md:14px; --r-sm:10px; --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box}
@@ -27,11 +26,11 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;str
 :focus-visible{outline:2.5px solid var(--teal);outline-offset:2px}
 
 .hero{background:#fff;position:relative}
-.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,var(--red) 0 33%,var(--teal) 33% 66%,var(--navy) 66%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,var(--green) 0 33%,var(--teal) 33% 66%,var(--navy) 66%)}
 .hero-in{max-width:1180px;margin:auto;padding:18px 24px 21px;display:flex;gap:22px;align-items:center}
 .logo{height:46px;width:auto;flex:none}
 .hero .sep{width:1px;align-self:stretch;background:var(--line);margin:4px 0}
-.hero h1{font-family:var(--ttl);font-weight:400;font-size:clamp(24px,3vw,31px);margin:0;line-height:1.35;color:var(--navy)}
+.hero h1{font-weight:500;font-size:clamp(20px,2.6vw,26px);margin:0;line-height:1.35;color:var(--navy)}
 .hero p{margin:0;color:var(--muted);font-size:13.5px}
 
 .shell{max-width:1180px;margin:auto;padding:26px 24px 60px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
@@ -43,7 +42,7 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .tab .tl{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--navy-t);color:var(--navy);flex:none;transition:background .25s,color .25s}
 .tab b{display:block;font-size:14.5px;font-weight:500;line-height:1.4}
 .tab small{display:block;font-size:12px;color:var(--muted);line-height:1.5}
-.tab small.ok{color:var(--teal)}
+.tab small.ok{color:var(--navy);font-weight:500}
 .tab[aria-selected="true"]{background:var(--navy-t)}
 .tab[aria-selected="true"] .tl{background:var(--navy);color:#fff}
 .tab.lock .tl{background:var(--line2);color:var(--muted)}
@@ -56,7 +55,7 @@ section.block{background:#fff;border:1px solid var(--line);border-radius:var(--r
 .block-h{display:flex;align-items:center;gap:14px;padding:20px 24px}
 .dom{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--navy-t);color:var(--navy);flex:none}
 .dom svg.ic{width:23px;height:23px}
-.dom.t{background:var(--teal-t);color:var(--teal)} .dom.r{background:var(--red-t);color:var(--red)}
+.dom.t{background:var(--teal-t);color:var(--navy)} .dom.r{background:var(--red-t);color:var(--red)}
 .block-h h2{margin:0;font-size:20px;font-weight:500;line-height:1.4;color:var(--navy)}
 .block-h small{display:block;color:var(--muted);font-size:13.5px;font-weight:400}
 .block-b{padding:4px 24px 24px}
@@ -65,17 +64,18 @@ section.block{background:#fff;border:1px solid var(--line);border-radius:var(--r
 .f label,.lbl{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:6px}
 .req{color:var(--red);margin-inline-start:4px}
 .f input,.f select{width:100%;border:1.5px solid var(--line);background-color:#FAFBFD;border-radius:var(--r-sm);padding:10px 13px;min-height:47px;outline:none;transition:border-color .2s,box-shadow .2s}
-.f select{appearance:none;-webkit-appearance:none;padding-left:34px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2324385F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center}
-.f input:focus,.f select:focus{border-color:var(--teal);background-color:#fff;box-shadow:0 0 0 4px rgba(69,124,138,.14)}
+.f select{appearance:none;-webkit-appearance:none;padding-left:34px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231C3B76' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center}
+.f input:focus,.f select:focus{border-color:var(--teal);background-color:#fff;box-shadow:0 0 0 4px rgba(37,178,194,.18)}
 .f input[dir=ltr]{text-align:right}
+.f select:disabled{background-image:none;background-color:var(--navy-t);color:var(--navy);font-weight:500;opacity:1;cursor:default}
 .f .hint{display:block;font-size:12.5px;color:var(--muted);margin-top:5px}
 .f .err{display:none;font-size:12.5px;color:var(--red);margin-top:5px}
 .f.miss input,.f.miss select{border-color:var(--red);background-color:#FDF3F2}
 .f.miss .err{display:block}
 .code-row{display:flex;gap:10px;max-width:380px}#code{text-align:center!important;letter-spacing:5px;font-weight:500;font-size:18px}#code::placeholder{letter-spacing:2px;color:#93A0B5}#codeF.miss .hint{color:var(--red)}
 .gated .pane{display:none!important}
+.idara .pane,.idara .tabs,.idara #gate,.idara .last{display:none!important}.idara .shell{grid-template-columns:minmax(0,760px);justify-content:center}
 .two{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px}
-.warn{display:flex;gap:10px;align-items:flex-start;background:var(--peach-t);color:#8A4A2E;border-radius:var(--r-md);padding:12px 14px;font-size:13.5px;margin-top:16px}
 .party{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .party img{height:42px;width:auto}
 .party p{margin:0;flex:1;min-width:240px;font-size:14.5px}
@@ -84,7 +84,7 @@ section.block{background:#fff;border:1px solid var(--line);border-radius:var(--r
 .up .pv img{max-width:100%;max-height:100%}
 .up .tx{flex:1;min-width:130px;font-size:13px;color:var(--muted)}
 .btn{border:0;border-radius:12px;padding:11px 18px;font-weight:500;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;transition:background .2s;min-height:46px}
-.btn.p{background:var(--navy);color:#fff}.btn.p:hover{background:#1B2C4C}
+.btn.p{background:var(--navy);color:#fff}.btn.p:hover{background:#142C5A}
 .btn.g{background:#fff;color:var(--navy);border:1.5px solid var(--line)}.btn.g:hover{background:var(--line2)}
 .btn:disabled{opacity:.6;cursor:wait}
 .lnk{background:none;border:0;color:var(--red);cursor:pointer;padding:6px 4px;font-size:13px}
@@ -97,7 +97,7 @@ section.block{background:#fff;border:1px solid var(--line);border-radius:var(--r
 .ct .art-h i{font-style:normal;color:var(--teal)}
 .ct .art-h s{text-decoration:none;width:1px;height:16px;background:#C9D1DE}
 .ct .li{display:flex;gap:10px;margin:0 0 8px}
-.ct .li>b{flex:none;min-width:22px;color:var(--teal);font-weight:500}
+.ct .li>b{flex:none;min-width:22px;color:var(--navy);font-weight:500}
 .ct .li>span{flex:1;min-width:0}
 .ct .pbox{background:#F4F6FA;border-right:4px solid var(--navy);padding:14px 18px;margin:0 0 14px}
 .ct .pbox.b{border-right-color:var(--teal)}
@@ -116,7 +116,7 @@ section.block{background:#fff;border:1px solid var(--line);border-radius:var(--r
 .scr .art{padding:16px 0 6px}
 .scr .art-h{font-size:17px}
 .scr .ct{font-size:15px;line-height:1.85}
-.art-h .aic{width:34px;height:34px;border-radius:10px;background:var(--teal-t);color:var(--teal);display:grid;place-items:center;flex:none}
+.art-h .aic{width:34px;height:34px;border-radius:10px;background:var(--teal-t);color:var(--navy);display:grid;place-items:center;flex:none}
 .art-h .aic svg{width:18px;height:18px}
 .ack{display:flex;gap:12px;align-items:flex-start;padding:18px 24px;border-top:1px solid var(--line);background:var(--navy-t);cursor:pointer;font-weight:500;color:var(--navy)}
 .ack input{width:22px;height:22px;accent-color:var(--navy);margin:2px 0 0;flex:none}
@@ -159,8 +159,7 @@ section.block{background:#fff;border:1px solid var(--line);border-radius:var(--r
 /* صفحات ملف العقد A4 */
 #rep{position:absolute;left:-12000px;top:0;width:794px}
 .pg{position:relative;width:794px;height:1123px;background:#fff;overflow:hidden;font-family:var(--ui);color:var(--ink);font-size:15px;line-height:1.85;text-align:right}
-/* العقد على ورق جمعية غراس الرسمي وبألوانها، والموقع نفسه بهوية بيان */
-.pg{--navy:#1C3B76;--teal:#25B2C2;--ink:#22304F;--muted:#5B6782;--line:#DCE3EE;--ttl:var(--ui)}
+/* العقد على ورق جمعية غراس الرسمي */
 .pg-bg{position:absolute;inset:0;width:794px;height:1123px}
 .pg-m{position:absolute;left:88px;width:102px;text-align:center;font-size:11.5px;line-height:14px;color:var(--navy);white-space:nowrap}
 .pg-b{position:absolute;top:146px;right:72px;left:72px;height:838px;overflow:hidden}
@@ -255,7 +254,7 @@ section.block{background:#fff;border:1px solid var(--line);border-radius:var(--r
 </svg>
 
 <header class="hero"><div class="hero-in">
-  <img class="logo" src="assets/logo.png" alt="بيان">
+  <img class="logo" src="assets/gheras.png" alt="جمعية غراس لتنمية الطفل">
   <span class="sep" aria-hidden="true"></span>
   <div><h1>عقد مشروع بيان</h1><p>لتعليم الصغار قراءة القرآن الكريم</p></div>
 </div></header>
@@ -264,6 +263,13 @@ section.block{background:#fff;border:1px solid var(--line);border-radius:var(--r
 <nav class="tabs" aria-label="أقسام العقد"><div class="tabs-h">أقسام العقد</div><div class="tabs-in" id="tabs" role="tablist"></div></nav>
 <main class="wrap">
 
+ <section class="block" id="idara" hidden>
+  <div class="block-h"><div class="dom"><svg class="ic"><use href="#i-cal"/></svg></div><h2>تحديد مدة العقد<small>لإدارة غراس: تُختار المدة، ثم يُرسل الرابط إلى الجهة فتظهر لها ثابتة</small></h2></div>
+  <div class="block-b"><div class="grid" id="gI"></div>
+   <p class="note" id="iSeq" style="margin:14px 0 0" role="status"></p>
+   <div id="iOut" hidden><div class="f" style="margin-top:16px"><label for="iUrl">رابط العقد للجهة</label><input id="iUrl" dir="ltr" readonly></div>
+   <div class="fin-row" style="margin-top:14px"><button type="button" class="btn p" id="iCopy"><svg class="ic"><use href="#i-copy"/></svg><span>نسخ الرابط</span></button><a class="btn g" id="iOpen" target="_blank" rel="noopener" style="text-decoration:none">فتح الرابط</a></div></div></div>
+ </section>
  <section class="block" id="gate" hidden>
   <div class="block-h"><div class="dom"><svg class="ic"><use href="#i-key"/></svg></div><h2>كود الجهة<small>يصل الكود من إدارة بيان إلى كل جهة متعاقدة</small></h2></div>
   <div class="block-b"><div class="f" id="codeF"><label for="code">الكود (8 أرقام)</label><div class="code-row"><input id="code" inputmode="numeric" dir="ltr" maxlength="8" autocomplete="off" placeholder="––––––––"><button type="button" class="btn p" id="bCode"><span>دخول</span></button></div><span class="hint" id="codeMsg" role="status"></span></div></div>
@@ -307,7 +313,7 @@ section.block{background:#fff;border:1px solid var(--line);border-radius:var(--r
       <div class="sig-tools"><span id="sigWho"></span><button type="button" class="lnk" id="sigClr">مسح التوقيع</button></div></div>
      <div><span class="lbl">الختم (اختياري)</span>
       <div class="up stamp"><div class="pv" id="pv_stamp"></div><div class="tx">صورة الختم، ويمكن الختم على النسخة المطبوعة</div></div>
-      <div class="sig-tools"><button type="button" class="lnk" style="color:var(--teal)" data-pick="stamp">اختيار صورة الختم</button><button type="button" class="lnk" data-unpick="stamp" hidden>حذف</button></div></div>
+      <div class="sig-tools"><button type="button" class="lnk" style="color:var(--navy)" data-pick="stamp">اختيار صورة الختم</button><button type="button" class="lnk" data-unpick="stamp" hidden>حذف</button></div></div>
    </div></div>
   </section>
   <section class="block">
@@ -324,7 +330,7 @@ section.block{background:#fff;border:1px solid var(--line);border-radius:var(--r
 </main></div>
 
 <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
-<div class="mdlg" id="fin" hidden><div class="mdlg-in" role="dialog" aria-modal="true" aria-labelledby="finT"><img src="assets/logo.png" alt=""><h3 id="finT"></h3><ol class="steps" id="finSteps"></ol><small id="finMsg"></small><div class="mdlg-act" id="finAct"></div></div></div>
+<div class="mdlg" id="fin" hidden><div class="mdlg-in" role="dialog" aria-modal="true" aria-labelledby="finT"><img src="assets/gheras.png" alt=""><h3 id="finT"></h3><ol class="steps" id="finSteps"></ol><small id="finMsg"></small><div class="mdlg-act" id="finAct"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="rep" aria-hidden="true"></div>
 
@@ -339,6 +345,7 @@ const digits = v => String(v||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".i
 const todayISO = () => new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Riyadh"});
 function hijri(iso){ try{ const p=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{year:"numeric",month:"numeric",day:"numeric",timeZone:"UTC"}).formatToParts(new Date(iso+"T12:00:00Z")); const g=t=>p.find(x=>x.type===t).value.replace(/\D/g,""); return [g("day"),g("month"),g("year")]; }catch(e){ return null; } }
 
+const MANY=["ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة", "عشرة"].map(n=>n+" فصول دراسية");
 const F2=[
  ["name","اسم الجهة كاملاً","text","مثال: جمعية … الأهلية",1],
  ["reg","جهة التسجيل","text",""],
@@ -352,13 +359,16 @@ const F2=[
 const F3=[
  ["city","مدينة إبرام العقد","text",""],
  ["date","تاريخ العقد (ميلادي)","date",""],
- ["dur","مدة العقد","sel",["فصل دراسي واحد","فصلان دراسيان","ثلاثة فصول دراسية","أربعة فصول دراسية"]],
+ ["dur","مدة العقد","sel",["فصل دراسي واحد","فصلان دراسيان",...MANY]],
  ["term","يبدأ من الفصل الدراسي","sel",["الأول","الثاني"]],
- ["year","لعام (هـ)","sel",["1448","1449","1450"]],
+ ["year","لعام (هـ)","sel",["1448","1449","1450","1451","1452"]],
 ];
-const blank=()=>({d:{reg:"المركز الوطني لتنمية القطاع غير الربحي",hon:"الأستاذ",title:"الرئيس التنفيذي",city:"الرياض",date:todayISO(),dur:"",term:"",year:""},logo:"",stamp:"",sig:"",ack:false,sent:"",code:""});
+/* مدة تحددها إدارة غراس: رابط من صفحة ?idara يحمل المدة وبدايتها، فتظهر للجهة ثابتة لا تُغيَّر */
+const Q=new URLSearchParams(location.search), IDARA=Q.has("idara"), optOf=k=>F3.find(f=>f[0]===k)[3];
+const LOCK=(()=>{ const d=optOf("dur")[Q.get("f")-1], t=optOf("term")[Q.get("b")-1], y=optOf("year").includes(Q.get("y"))&&Q.get("y"); return d&&t&&y?{dur:d,term:t,year:y}:null; })();
+const blank=()=>({d:{reg:"المركز الوطني لتنمية القطاع غير الربحي",hon:"الأستاذ",title:"الرئيس التنفيذي",city:"الرياض",date:todayISO(),dur:"",term:"",year:"",...LOCK},logo:"",stamp:"",sig:"",ack:false,sent:"",code:""});
 let S=blank(), showMiss=false;
-try{ const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.d){ S=Object.assign(blank(),s); S.d=Object.assign(blank().d,s.d); if(!("dur" in s.d)){ S.d.term=S.d.year=""; S.sig=S.sigT=""; S.ack=false; } } }catch(e){}
+try{ const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.d){ S=Object.assign(blank(),s); S.d=Object.assign(blank().d,s.d); if(!("dur" in s.d)){ S.d.term=S.d.year=""; S.sig=S.sigT=""; S.ack=false; } if(LOCK){ if(Object.keys(LOCK).some(k=>S.d[k]!==LOCK[k])){ S.sig=S.sigT=""; S.ack=false; } Object.assign(S.d,LOCK); } } }catch(e){}
 const persist=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
 
 /* ---------- نص العقد ---------- */
@@ -374,11 +384,11 @@ const N=a=>a.map((t,i)=>`<div class="li"><b>${i+1}.</b><span>${t}</span></div>`)
 const B=t=>`<div class="li"><b>•</b><span>${t}</span></div>`;
 /* مدة العقد: عدد الفصول، ومنها يُبنى جدول نطاق المشروع وصياغة البنود المرتبطة بها */
 const DUR=F3.find(f=>f[0]==="dur")[3], nTerms=()=>S.d.dur?DUR.indexOf(S.d.dur)+1:2;
-const durFor=()=>S.d.dur?["فصل دراسي واحد","فصلين دراسيين","ثلاثة فصول دراسية","أربعة فصول دراسية"][nTerms()-1]:`<span class="e">..............</span>`;
-const DUR_IS=["فصلاً دراسياً واحداً","فصلين دراسيين","ثلاثة فصول دراسية","أربعة فصول دراسية"];
+const durFor=()=>S.d.dur?["فصل دراسي واحد","فصلين دراسيين",...MANY][nTerms()-1]:`<span class="e">..............</span>`;
+const DUR_IS=["فصلاً دراسياً واحداً","فصلين دراسيين",...MANY];
 const durSaid=()=>S.d.dur?["الفصل الدراسي المذكور","الفصلين الدراسيين المذكورين"][nTerms()-1]||"الفصول الدراسية المذكورة":"المدة المذكورة";
 /* الفصول المتتابعة من بداية المدة؛ تبقى مفرغة حتى تُختار */
-function SEQ(){ let t=S.d.term, y=+S.d.year; const a=[]; for(let i=0;i<nTerms();i++){ a.push(t&&y?[t,y]:null); if(t==="الثاني"){ t="الأول"; y++; } else t="الثاني"; } return a; }
+function SEQ(d=S.d,n=nTerms()){ let t=d.term, y=+d.year; const a=[]; for(let i=0;i<n;i++){ a.push(t&&y?[t,y]:null); if(t==="الثاني"){ t="الأول"; y++; } else t="الثاني"; } return a; }
 function TERMS(){ const c=[];
   SEQ().forEach((q,i)=>c.push({h:q?`الفصل الدراسي ${q[0]} ( ${q[1]} هـ )`:"الفصل الدراسي ............ ( ........14 هـ )",b:(i?"":B("تدريب وتأهيل المعلمين والمعلمات وفق معايير الترشيح."))+B("إجراء زيارتين إشرافية على التطبيق لكل حلقة/فصل مرشح")+B("توفير 15 كتاباً دراسياً لكل حلقة/فصل، مع الوسيلة التعليمية.")}));
   const out=[]; for(let i=0;i<c.length;i+=2){ const p=c.slice(i,i+2); out.push(`<div class="terms${p[1]?"":" one"}">${p.map((x,n)=>`<div class="h h${n+1}">${x.h}</div>`).join("")}${p.map((x,n)=>`<div class="c c${n+1}">${x.b}</div>`).join("")}</div>`); } return out; }
@@ -413,7 +423,7 @@ function renderScreen(){ $("#scr").innerHTML=INTRO().join("")+ARTS().map(a=>`<di
 const err={email:"يُكتب بريد صحيح مثل name@example.org",lic:"يُكتب رقم الترخيص بالأرقام",uni:"يُكتب الرقم الموحد بالأرقام"};
 function field([k,l,t,x,full]){
   const v=esc(S.d[k]||""), id="i_"+k; let c;
-  if(t==="sel") c=`<select id="${id}" data-k="${k}"><option value="">اختر</option>${x.map(o=>`<option ${o===S.d[k]?"selected":""}>${o}</option>`).join("")}</select>`;
+  if(t==="sel") c=`<select id="${id}" data-k="${k}" ${LOCK&&k in LOCK?"disabled":""}><option value="">اختر</option>${x.map(o=>`<option ${o===S.d[k]?"selected":""}>${o}</option>`).join("")}</select>`;
   else if(t==="rep") c=`<div class="two"><select data-k="hon" aria-label="اللقب">${["الأستاذ","الأستاذة","الدكتور","الدكتورة","الشيخ","المهندس","المهندسة"].map(o=>`<option ${o===S.d.hon?"selected":""}>${o}</option>`).join("")}</select><input id="${id}" data-k="${k}" value="${v}" autocomplete="name"></div>`;
   else c=`<input id="${id}" data-k="${k}" value="${v}" ${t==="date"?'type="date"':t==="email"?'type="email" dir="ltr" autocomplete="email"':t==="num"?'inputmode="numeric" dir="ltr"':""} ${x?`placeholder="${esc(x)}"`:""}>`;
   return `<div class="f ${full?"full":""}" data-f="${k}"><label for="${id}">${l}<span class="req" aria-hidden="true">*</span></label>${c}${t==="date"?'<span class="hint" id="hij"></span>':""}<span class="err">${err[k]||"هذا الحقل مطلوب"}</span></div>`;
@@ -446,7 +456,7 @@ $("#file").onchange=e=>{ const f=e.target.files[0]; e.target.value=""; if(!f) re
 
 /* ---------- التوقيع ---------- */
 const cv=$("#sigC"); let cx=null, draw=false, last=null;
-function sigSize(){ const r=cv.getBoundingClientRect(), d=window.devicePixelRatio||1; if(!r.width) return; cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d); cx=cv.getContext("2d"); cx.setTransform(d,0,0,d,0,0); cx.lineWidth=2.4; cx.lineCap=cx.lineJoin="round"; cx.strokeStyle=cx.fillStyle="#24385F";
+function sigSize(){ const r=cv.getBoundingClientRect(), d=window.devicePixelRatio||1; if(!r.width) return; cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d); cx=cv.getContext("2d"); cx.setTransform(d,0,0,d,0,0); cx.lineWidth=2.4; cx.lineCap=cx.lineJoin="round"; cx.strokeStyle=cx.fillStyle="#1C3B76";
   if(S.sig){ const im=new Image(); im.onload=()=>{ const k=Math.min(r.width/im.width,r.height/im.height); cx.drawImage(im,(r.width-im.width*k)/2,(r.height-im.height*k)/2,im.width*k,im.height*k); }; im.src=S.sig; } }
 const pt=e=>{ const r=cv.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; };
 cv.addEventListener("pointerdown",e=>{ if(!cx) sigSize(); draw=true; last=pt(e); try{cv.setPointerCapture(e.pointerId);}catch(_){} cx.beginPath(); cx.arc(last.x,last.y,1.1,0,7); cx.fill(); $("#sigBox").classList.add("has"); e.preventDefault(); });
@@ -469,7 +479,7 @@ function update(){
   $('[data-tab="sign"]').classList.toggle("lock",!!m.length||!S.ack);
   $$(".f[data-f]").forEach(f=>f.classList.toggle("miss",showMiss&&m.includes(f.dataset.f)));
   const h=S.d.date&&hijri(S.d.date); $("#hij").textContent=h?`الموافق ${h.join(" / ")} هـ (أم القرى)`:"";
-  $("#seq").textContent=S.d.dur&&S.d.term&&S.d.year?"يشمل العقد: "+SEQ().map(q=>`الفصل ${q[0]} ${q[1]}هـ`).join("، ثم ")+". ولا يشمل الفصل الصيفي.":"تظهر المدة والفصول المختارة هنا في بندي «نطاق المشروع» و«مدة العقد» تلقائياً.";
+  $("#seq").textContent=S.d.dur&&S.d.term&&S.d.year?"يشمل العقد: "+SEQ().map(q=>`الفصل ${q[0]} ${q[1]}هـ`).join("، ثم ")+". ولا يشمل الفصل الصيفي."+(LOCK?" المدة محددة من إدارة غراس.":""):"تظهر المدة والفصول المختارة هنا في بندي «نطاق المشروع» و«مدة العقد» تلقائياً. وتُختار بحسب ما تحدده إدارة غراس.";
   $("#sigBox").classList.toggle("has",!!S.sig); if(S.sig) $("#sigBox").classList.remove("miss"); if(S.ack) $("#ackL").classList.remove("miss");
   $("#sigWho").textContent=S.sig?`${S.d.hon}/ ${S.d.rep||""}`:""; $("#sent").hidden=!S.sent; $("#bSend").hidden=!!S.sent; $("#sent").textContent=S.sent?`✓ وصل العقد إلى إدارة بيان. رقم المرجع: ${S.sent}`:"";
   const H=h?h.join(" / ")+" هـ":"", rows=[["الجهة",S.d.name],["رقم الترخيص",S.d.lic],["جهة التسجيل",S.d.reg],["الرقم الموحد",S.d.uni],["ممثل الجهة",S.d.rep&&`${S.d.hon}/ ${S.d.rep}`],["صفته",S.d.title],["البريد الإلكتروني",S.d.email],["العنوان",S.d.addr],["تاريخ العقد",S.d.date&&`${S.d.date.split("-").map(Number).reverse().join(" / ")} م – ${H}`],["مدة العقد",S.d.dur],["بداية المدة",S.d.term&&S.d.year&&`الفصل ${S.d.term} ${S.d.year}هـ`]];
@@ -497,7 +507,7 @@ $("#bClear").onclick=()=>dialog("مسح بيانات العقد؟",[],"تُمس�
 /* ---------- ملف العقد PDF ---------- */
 function page(body){ const p=document.createElement("div"); p.className="pg"; const h=S.d.date&&hijri(S.d.date);
   p.innerHTML=`<img class="pg-bg" src="assets/gheras-paper.png" alt=""><div class="pg-m" style="top:77px">${h?h.join(" / ")+" هـ":""}</div><div class="pg-m" style="top:99px">عقد مشروع بيان</div><div class="pg-b ct">${body||""}</div><div class="pg-f no"></div>`; $("#rep").appendChild(p); return p.querySelector(".pg-b"); }
-const LOGO=$(".logo").src, GLOGO=$(".party img").src;
+const LOGO="assets/logo.png", GLOGO=$(".party img").src;
 function buildPages(){
   $("#rep").innerHTML="";
   page(`<div class="cov"><p class="s">تفعيل برنامج بيان لتعليم الصغار قراءة القرآن الكريم</p><img class="lg" src="${LOGO}" alt=""><h1>عقد مشروع تعليمي</h1><div class="ln"></div><p>بين</p><div class="pair"><div><div class="hd">الطرف الأول</div><div class="bd"><b>جمعية غراس لتنمية الطفل</b><img src="${GLOGO}" alt=""></div></div><div><div class="hd">الطرف الثاني</div><div class="bd"><b>${V("name")}</b>${S.logo?`<img src="${S.logo}" alt="">`:""}</div></div></div><p class="dt">التاريخ: ${dateH()} &nbsp; الموافق ${dateG()}</p></div>`);
@@ -512,7 +522,7 @@ function buildPages(){
 const loadJs=src=>new Promise((ok,no)=>{ const t=document.createElement("script"); t.src=src; t.onload=ok; t.onerror=no; document.head.appendChild(t); });
 async function makePdf(){
   if(!window.html2canvas) await loadJs("vendor/html2canvas.min.js"); if(!window.jspdf) await loadJs("vendor/jspdf.umd.min.js");
-  await Promise.all([document.fonts.load('16px "TS Al-Burda"',"بيان"),document.fonts.load('400 16px "DIN Next Arabic"',"بيان"),document.fonts.load('500 16px "DIN Next Arabic"',"بيان")]);
+  await Promise.all([document.fonts.load('400 16px "DIN Next Arabic"',"بيان"),document.fonts.load('500 16px "DIN Next Arabic"',"بيان")]);
   buildPages(); await Promise.all($$("#rep img").map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;})));
   const P=$$("#rep .pg"); const pdf=new jspdf.jsPDF({unit:"mm",format:"a4",compress:true}); pdf.setProperties({title:"عقد مشروع بيان",author:"برنامج بيان"});
   try{ for(let i=0;i<P.length;i++){ const c=await html2canvas(P[i],{scale:2.6,backgroundColor:"#ffffff",logging:false,useCORS:true}); if(i) pdf.addPage(); pdf.addImage(c.toDataURL("image/jpeg",.93),"JPEG",0,0,210,297); } }
@@ -541,6 +551,11 @@ async function send(){
   /* يُحفظ العقد لزر التحميل أعلى الصفحة، ثم تُفتح الصفحة من جديد فارغة. وإن تعذّر حفظه هنا تبقى رسالة الوصول بزر التحميل */
   try{ await LAST.put({pdf,name:fileName(),label:(S.d.name||"").trim(),note:"رقم المرجع: "+j.ref}); $("#finT").textContent="تم اعتماد العقد"; $("#finMsg").textContent="وصل العقد إلى إدارة بيان."; await new Promise(r=>setTimeout(r,1200)); S=blank(); localStorage.removeItem(KEY); history.replaceState(null,"",location.pathname); location.reload(); return; }catch(x){}
   S.sent=j.ref; update(); $("#finT").textContent="تم اعتماد العقد"; $("#finMsg").textContent=`وصل العقد إلى إدارة بيان. رقم المرجع: ${j.ref}`; acts_([["تحميل العقد PDF","p",()=>savePdf(pdf)],["إغلاق","g",closeD]]);
+}
+if(IDARA){ document.body.classList.add("idara"); $("#idara").hidden=false;
+  $("#gI").innerHTML=["dur","term","year"].map(k=>{ const f=F3.find(x=>x[0]===k); return `<div class="f"><label for="n_${k}">${f[1]}</label><select id="n_${k}"><option value="">اختر</option>${f[3].map(o=>`<option>${o}</option>`).join("")}</select></div>`; }).join("");
+  $("#gI").onchange=()=>{ const g=k=>$("#n_"+k).value, i=k=>optOf(k).indexOf(g(k))+1, ok=g("dur")&&g("term")&&g("year"); $("#iOut").hidden=!ok; $("#iSeq").textContent=ok?"يشمل العقد: "+SEQ({term:g("term"),year:g("year")},i("dur")).map(q=>`الفصل ${q[0]} ${q[1]}هـ`).join("، ثم ")+".":""; if(ok) $("#iUrl").value=$("#iOpen").href=`${location.origin}${location.pathname}?f=${i("dur")}&b=${i("term")}&y=${g("year")}`; };
+  $("#iCopy").onclick=async()=>{ const u=$("#iUrl"); try{ await navigator.clipboard.writeText(u.value); }catch(e){ u.select(); document.execCommand("copy"); } toast("نُسخ الرابط"); };
 }
 LAST.init("aqd","العقد","تحميل العقد PDF"); renderForm(); pics(); update(); gate(); if(!OPEN&&S.code){ $("#code").value=S.code; checkCode(); } { const h=location.hash.slice(1); show(h==="terms"||(h==="sign"&&!missing().length&&S.ack)?h:"info"); }
 </script>
