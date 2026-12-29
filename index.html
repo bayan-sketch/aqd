@@ -229,6 +229,8 @@ section.block{background:#fff;border:1px solid var(--line);border-radius:var(--r
   .fin-row .btn,.pager .btn{flex:1}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* الشعاران متجاوران، وفي الجوال ينزل العنوان تحتهما */
+@media (max-width:640px){.hero-in{flex-wrap:wrap;row-gap:10px}.hero-in .logo{height:34px}.hero-in .sep{display:none}.hero-in>div{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -258,6 +260,7 @@ section.block{background:#fff;border:1px solid var(--line);border-radius:var(--r
 <div class="tst" id="tst" hidden>صفحة تجربة ببيانات غير حقيقية: يُسجَّل العقد في نسخة من ملف الصادر، ولا يُكتب شيء في الصادر الرسمي.</div>
 <header class="hero"><div class="hero-in">
   <img class="logo" src="assets/gheras.png" alt="جمعية غراس لتنمية الطفل">
+  <img class="logo" src="assets/logo.png" alt="برنامج بيان">
   <span class="sep" aria-hidden="true"></span>
   <div><h1>عقد مشروع بيان</h1><p>لتعليم الصغار قراءة القرآن الكريم</p></div>
 </div></header>
