@@ -159,22 +159,21 @@ section.block{background:#fff;border:1px solid var(--line);border-radius:var(--r
 /* صفحات ملف العقد A4 */
 #rep{position:absolute;left:-12000px;top:0;width:794px}
 .pg{position:relative;width:794px;height:1123px;background:#fff;overflow:hidden;font-family:var(--ui);color:var(--ink);font-size:15px;line-height:1.85;text-align:right}
-.pg-h{position:absolute;top:34px;right:60px;left:60px;height:74px;display:flex;align-items:center;justify-content:space-between}
-.pg-h img{height:50px;width:auto}
-.pg-h .m{font-size:12px;line-height:1.75;color:var(--muted);width:230px}
-.pg-h .m div{display:flex;gap:6px}.pg-h .m b{font-weight:500;color:var(--navy);width:52px;flex:none}
-.pg-bar{position:absolute;top:120px;right:60px;left:60px;height:3px;display:flex}
-.pg-bar i{flex:1}.pg-bar i:nth-child(1){background:var(--navy)}.pg-bar i:nth-child(2){background:var(--teal)}.pg-bar i:nth-child(3){background:var(--red)}
-.pg-b{position:absolute;top:144px;right:60px;left:60px;height:880px;overflow:hidden}
+/* العقد على ورق جمعية غراس الرسمي وبألوانها، والموقع نفسه بهوية بيان */
+.pg{--navy:#1C3B76;--teal:#25B2C2;--ink:#22304F;--muted:#5B6782;--line:#DCE3EE;--ttl:var(--ui)}
+.pg-bg{position:absolute;inset:0;width:794px;height:1123px}
+.pg-m{position:absolute;left:88px;width:102px;text-align:center;font-size:11.5px;line-height:14px;color:var(--navy);white-space:nowrap}
+.pg-b{position:absolute;top:146px;right:72px;left:72px;height:838px;overflow:hidden}
+.pg .li>b{color:var(--navy)}
 .pg-b .art-h{font-size:17px;margin-top:12px}
-.pg-f{position:absolute;bottom:30px;right:60px;left:60px;border-top:1px solid var(--line);padding-top:9px;display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
-.t1{text-align:center;color:var(--navy);font-family:var(--ttl);font-size:34px;line-height:1.4;margin:0}
+.pg-f{position:absolute;bottom:68px;right:300px;left:300px;text-align:center;font-size:12px;line-height:16px;color:var(--navy)}
+.t1{text-align:center;color:var(--navy);font-family:var(--ttl);font-size:26px;font-weight:500;line-height:1.5;margin:0}
 .t2{text-align:center;color:var(--teal);font-size:17px;margin:0 0 16px}
 .cov{text-align:center;padding-top:36px}
 .cov .s{color:var(--teal);font-size:19px;margin:0 0 26px}
 .cov .lg{height:128px;width:auto;margin:0 auto 20px;display:block}
-.cov h1{font-family:var(--ttl);font-weight:400;color:var(--navy);font-size:52px;line-height:1.4;margin:0 0 16px}
-.cov .ln{width:130px;height:2px;background:var(--peach);margin:0 auto 26px}
+.cov h1{font-family:var(--ttl);font-weight:500;color:var(--navy);font-size:36px;line-height:1.5;margin:0 0 14px}
+.cov .ln{width:130px;height:3px;background:#71B741;margin:0 auto 26px}
 .pair{display:flex;gap:28px;text-align:center}
 .pair>div{flex:1;background:#F4F6FA;min-width:0}
 .pair .hd{background:var(--navy);color:#fff;font-weight:500;font-size:16px;padding:12px}
@@ -497,7 +496,7 @@ $("#bClear").onclick=()=>dialog("مسح بيانات العقد؟",[],"تُمس�
 
 /* ---------- ملف العقد PDF ---------- */
 function page(body){ const p=document.createElement("div"); p.className="pg"; const h=S.d.date&&hijri(S.d.date);
-  p.innerHTML=`<div class="pg-h"><img src="${LOGO}" alt=""><div class="m"><div><b>الرقم:</b><span>....................................</span></div><div><b>التاريخ:</b><span>${h?h.join(" / ")+" هـ":""}</span></div><div><b>الموضوع:</b><span>عقد مشروع بيان</span></div></div></div><div class="pg-bar"><i></i><i></i><i></i></div><div class="pg-b ct">${body||""}</div><div class="pg-f"><span>جمعية غراس لتنمية الطفل – ترخيص رقم 1198</span><span class="no"></span><span dir="ltr">info@gheras.sa | 0555432555</span></div>`; $("#rep").appendChild(p); return p.querySelector(".pg-b"); }
+  p.innerHTML=`<img class="pg-bg" src="assets/gheras-paper.png" alt=""><div class="pg-m" style="top:77px">${h?h.join(" / ")+" هـ":""}</div><div class="pg-m" style="top:99px">عقد مشروع بيان</div><div class="pg-b ct">${body||""}</div><div class="pg-f no"></div>`; $("#rep").appendChild(p); return p.querySelector(".pg-b"); }
 const LOGO=$(".logo").src, GLOGO=$(".party img").src;
 function buildPages(){
   $("#rep").innerHTML="";
@@ -505,7 +504,7 @@ function buildPages(){
   const sg=(c,n,name,rep,ti,sig,st)=>`<div class="cd ${c}"><div class="who"><small>الطرف ${n}</small><b>${name}</b></div><div class="rp"><b>${rep}</b><span>${ti}</span></div><div class="bx"><small>التوقيع</small><div class="sgn"><i></i>${sig?`<img src="${sig}" alt="">`:""}</div></div><div class="bx"><small>الختم</small><div class="stm">${st?`<img src="${st}" alt="">`:"<i></i>"}</div></div></div>`;
   const blocks=[`<div><p class="t1">عقد مشروع (بيان)</p><p class="t2">لتعليم الصغار قراءة القرآن الكريم</p></div>`,...INTRO()];
   ARTS().forEach(a=>{ blocks.push(`<div>${head(a)}${a[3][0]}</div>`,...a[3].slice(1)); });
-  blocks.push(`<div class="sg"><p style="text-align:center;font-family:var(--ttl);color:var(--navy);font-size:27px;line-height:1.5;margin:26px 0 22px">والله ولي التوفيق،،</p><div class="grid2">${sg("a","الأول","جمعية غراس لتنمية الطفل","الأستاذ/ عمر بن سعد آل الشيخ","الرئيس التنفيذي","","")}${sg("b","الثاني",V("name"),`${esc(S.d.hon)}/ ${V("rep")}`,V("title"),S.sigT||S.sig,S.stamp)}</div></div>`);
+  blocks.push(`<div class="sg"><p style="text-align:center;font-weight:500;color:var(--navy);font-size:19px;line-height:1.5;margin:14px 0 18px">والله ولي التوفيق،،</p><div class="grid2">${sg("a","الأول","جمعية غراس لتنمية الطفل","الأستاذ/ عمر بن سعد آل الشيخ","الرئيس التنفيذي","","")}${sg("b","الثاني",V("name"),`${esc(S.d.hon)}/ ${V("rep")}`,V("title"),S.sigT||S.sig,S.stamp)}</div></div>`);
   let b=page();
   blocks.forEach(h=>{ const t=document.createElement("template"); t.innerHTML=h; const el=t.content.firstElementChild; b.appendChild(el); if(el.offsetTop+el.offsetHeight>b.clientHeight&&b.children.length>1){ b=page(); b.appendChild(el); } });
   const P=$$("#rep .pg"); P.forEach((p,i)=>p.querySelector(".no").textContent=`صفحة ${i+1} من ${P.length}`); return P;
