@@ -359,7 +359,7 @@ const F3=[
 ];
 const blank=()=>({d:{reg:"المركز الوطني لتنمية القطاع غير الربحي",hon:"الأستاذ",title:"الرئيس التنفيذي",city:"الرياض",date:todayISO(),dur:"",term:"",year:""},logo:"",stamp:"",sig:"",ack:false,sent:"",code:""});
 let S=blank(), showMiss=false;
-try{ const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.d){ S=Object.assign(blank(),s); S.d=Object.assign(blank().d,s.d); } }catch(e){}
+try{ const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.d){ S=Object.assign(blank(),s); S.d=Object.assign(blank().d,s.d); if(!("dur" in s.d)){ S.d.term=S.d.year=""; S.sig=S.sigT=""; S.ack=false; } } }catch(e){}
 const persist=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
 
 /* ---------- نص العقد ---------- */
