@@ -541,7 +541,7 @@ async function savePdf(uri){ const bin=atob(uri.split(",")[1]), u8=Uint8Array.fr
 function needSig(){ if(S.sig) return false; $("#sigBox").classList.add("miss"); $("#sigBox").scrollIntoView({block:"center",behavior:"smooth"}); toast("يلزم توقيع الطرف الثاني"); return true; }
 $("#bPdf").onclick=async e=>{ if(needInfo()||needAck()||needSig()) return; const b=e.currentTarget, s=b.querySelector("span"), t=s.textContent; b.disabled=true; s.textContent="جارٍ تجهيز الملف…"; try{ await savePdf(await makePdf()); }catch(x){ console.error(x); toast("تعذّر تجهيز الملف على هذا الجهاز"); } b.disabled=false; s.textContent=t; };
 $("#bSend").onclick=send;
-let NUM="";   /* رقم العقد من قسم «العقود» في ملف الصادر */
+let NUM="";   /* رقم العقد من قسم الصادر في ملف «الصادر والوارد» */
 let SUB="";   /* معرّف المحاولة: يمنع تكرار العقد عند إعادة الإرسال */
 async function send(){
   if(needInfo()||needAck()||needSig()) return;
