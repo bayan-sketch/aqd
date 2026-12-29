@@ -164,6 +164,8 @@ section.block{background:#fff;border:1px solid var(--line);border-radius:var(--r
 .pg-m{position:absolute;left:88px;width:102px;text-align:center;font-size:11.5px;line-height:14px;color:var(--navy);white-space:nowrap}
 .pg-b{position:absolute;top:146px;right:72px;left:72px;height:838px;overflow:hidden}
 .pg .li>b{color:var(--navy)}
+.pg-t{position:absolute;bottom:90px;right:300px;left:300px;text-align:center;font-size:14px;font-weight:500;color:var(--red)}
+.tst{background:#FFF4DA;border-bottom:1px solid #FDB515;color:var(--ink);text-align:center;padding:10px 16px;font-size:14px}
 .pg-b .art-h{font-size:17px;margin-top:12px}
 .pg-f{position:absolute;bottom:68px;right:300px;left:300px;text-align:center;font-size:12px;line-height:16px;color:var(--navy)}
 .t1{text-align:center;color:var(--navy);font-family:var(--ttl);font-size:26px;font-weight:500;line-height:1.5;margin:0}
@@ -253,6 +255,7 @@ section.block{background:#fff;border:1px solid var(--line);border-radius:var(--r
  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500v5.500M12 16.200v.3"/></symbol>
 </svg>
 
+<div class="tst" id="tst" hidden>صفحة تجربة ببيانات غير حقيقية: يُسجَّل العقد في نسخة من ملف الصادر، ولا يُكتب شيء في الصادر الرسمي.</div>
 <header class="hero"><div class="hero-in">
   <img class="logo" src="assets/gheras.png" alt="جمعية غراس لتنمية الطفل">
   <span class="sep" aria-hidden="true"></span>
@@ -338,7 +341,9 @@ section.block{background:#fff;border:1px solid var(--line);border-radius:var(--r
 <script>
 /* رابط خادم استلام العقود في حساب بيان */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3rQhR-ohPUf0o71KhRLATaHfsy6djL9I2l-CtqPSRWSpMmUrbbLPkTWvUJpTtJHpI/exec";
-const KEY = "bayan-project-contract-v1";
+/* صفحة التجربة ?tajriba: تجربة كاملة تُسجَّل في نسخة من ملف الصادر، ولا تمس الصادر الرسمي */
+const TEST = new URLSearchParams(location.search).has("tajriba");
+const KEY = "bayan-project-contract-v1"+(TEST?"-test":"");
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const digits = v => String(v||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
@@ -366,7 +371,7 @@ const F3=[
 /* مدة تحددها إدارة غراس: رابط من صفحة ?idara يحمل المدة وبدايتها، فتظهر للجهة ثابتة لا تُغيَّر */
 const Q=new URLSearchParams(location.search), IDARA=Q.has("idara"), optOf=k=>F3.find(f=>f[0]===k)[3];
 const LOCK=(()=>{ const d=optOf("dur")[Q.get("f")-1], t=optOf("term")[Q.get("b")-1], y=optOf("year").includes(Q.get("y"))&&Q.get("y"); return d&&t&&y?{dur:d,term:t,year:y}:null; })();
-const blank=()=>({d:{reg:"المركز الوطني لتنمية القطاع غير الربحي",hon:"الأستاذ",title:"الرئيس التنفيذي",city:"الرياض",date:todayISO(),dur:"",term:"",year:"",...LOCK},logo:"",stamp:"",sig:"",ack:false,sent:"",code:""});
+const blank=()=>({d:{reg:"المركز الوطني لتنمية القطاع غير الربحي",hon:"الأستاذ",title:"الرئيس التنفيذي",city:"الرياض",date:todayISO(),dur:"",term:"",year:"",...LOCK,...(TEST&&{name:"جمعية تجريبية لتعليم القرآن الكريم",lic:"1234",uni:"7001234567",addr:"الرياض – حي النسيم – 14241",email:"test@example.org",rep:"محمد بن عبدالله التجريبي",dur:"فصلان دراسيان",term:"الثاني",year:"1448"})},logo:"",stamp:"",sig:"",ack:false,sent:"",code:""});
 let S=blank(), showMiss=false;
 try{ const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.d){ S=Object.assign(blank(),s); S.d=Object.assign(blank().d,s.d); if(!("dur" in s.d)){ S.d.term=S.d.year=""; S.sig=S.sigT=""; S.ack=false; } if(LOCK){ if(Object.keys(LOCK).some(k=>S.d[k]!==LOCK[k])){ S.sig=S.sigT=""; S.ack=false; } Object.assign(S.d,LOCK); } } }catch(e){}
 const persist=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
@@ -481,7 +486,7 @@ function update(){
   const h=S.d.date&&hijri(S.d.date); $("#hij").textContent=h?`الموافق ${h.join(" / ")} هـ (أم القرى)`:"";
   $("#seq").textContent=S.d.dur&&S.d.term&&S.d.year?"يشمل العقد: "+SEQ().map(q=>`الفصل ${q[0]} ${q[1]}هـ`).join("، ثم ")+". ولا يشمل الفصل الصيفي."+(LOCK?" المدة محددة من إدارة غراس.":""):"تظهر المدة والفصول المختارة هنا في بندي «نطاق المشروع» و«مدة العقد» تلقائياً. وتُختار بحسب ما تحدده إدارة غراس.";
   $("#sigBox").classList.toggle("has",!!S.sig); if(S.sig) $("#sigBox").classList.remove("miss"); if(S.ack) $("#ackL").classList.remove("miss");
-  $("#sigWho").textContent=S.sig?`${S.d.hon}/ ${S.d.rep||""}`:""; $("#sent").hidden=!S.sent; $("#bSend").hidden=!!S.sent; $("#sent").textContent=S.sent?`✓ وصل العقد إلى إدارة بيان. رقم المرجع: ${S.sent}`:"";
+  $("#sigWho").textContent=S.sig?`${S.d.hon}/ ${S.d.rep||""}`:""; $("#sent").hidden=!S.sent; $("#bSend").hidden=!!S.sent; $("#sent").textContent=S.sent?`✓ وصل العقد إلى الإدارة. رقم العقد: ${S.sent}`:"";
   const H=h?h.join(" / ")+" هـ":"", rows=[["الجهة",S.d.name],["رقم الترخيص",S.d.lic],["جهة التسجيل",S.d.reg],["الرقم الموحد",S.d.uni],["ممثل الجهة",S.d.rep&&`${S.d.hon}/ ${S.d.rep}`],["صفته",S.d.title],["البريد الإلكتروني",S.d.email],["العنوان",S.d.addr],["تاريخ العقد",S.d.date&&`${S.d.date.split("-").map(Number).reverse().join(" / ")} م – ${H}`],["مدة العقد",S.d.dur],["بداية المدة",S.d.term&&S.d.year&&`الفصل ${S.d.term} ${S.d.year}هـ`]];
   $("#rows").innerHTML=rows.map(([l,v])=>`<div><span>${l}</span><b>${esc(v||"—")}</b></div>`).join("");
   renderScreen(); persist();
@@ -506,7 +511,7 @@ $("#bClear").onclick=()=>dialog("مسح بيانات العقد؟",[],"تُمس�
 
 /* ---------- ملف العقد PDF ---------- */
 function page(body){ const p=document.createElement("div"); p.className="pg"; const h=S.d.date&&hijri(S.d.date);
-  p.innerHTML=`<img class="pg-bg" src="assets/gheras-paper.png" alt=""><div class="pg-m" style="top:77px">${h?h.join(" / ")+" هـ":""}</div><div class="pg-m" style="top:99px">عقد مشروع بيان</div><div class="pg-b ct">${body||""}</div><div class="pg-f no"></div>`; $("#rep").appendChild(p); return p.querySelector(".pg-b"); }
+  p.innerHTML=`<img class="pg-bg" src="assets/gheras-paper.png" alt=""><div class="pg-m" style="top:55px">${NUM}</div><div class="pg-m" style="top:77px">${h?h.join(" / ")+" هـ":""}</div><div class="pg-m" style="top:99px">عقد مشروع بيان</div><div class="pg-b ct">${body||""}</div><div class="pg-f no"></div>${TEST?`<div class="pg-t">نموذج تجربة</div>`:""}`; $("#rep").appendChild(p); return p.querySelector(".pg-b"); }
 const LOGO="assets/logo.png", GLOGO=$(".party img").src;
 function buildPages(){
   $("#rep").innerHTML="";
@@ -529,35 +534,47 @@ async function makePdf(){
   finally{ $("#rep").innerHTML=""; }
   return pdf.output("datauristring");
 }
-const fileName=()=>`عقد مشروع بيان - ${(S.d.name||"").trim()} - ${S.d.date}`.replace(/[\\/:*?"<>|#%]+/g,"-")+".pdf";
+const fileName=()=>`${NUM?NUM+" - ":""}عقد مشروع بيان - ${(S.d.name||"").trim()} - ${S.d.date}`.replace(/[\\/:*?"<>|#%]+/g,"-")+".pdf";
 async function savePdf(uri){ const bin=atob(uri.split(",")[1]), u8=Uint8Array.from(bin,c=>c.charCodeAt(0)), name=fileName(), file=new File([u8],name,{type:"application/pdf"});
   if(navigator.maxTouchPoints>0&&matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:name}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
   const u=URL.createObjectURL(file), a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000); }
 function needSig(){ if(S.sig) return false; $("#sigBox").classList.add("miss"); $("#sigBox").scrollIntoView({block:"center",behavior:"smooth"}); toast("يلزم توقيع الطرف الثاني"); return true; }
 $("#bPdf").onclick=async e=>{ if(needInfo()||needAck()||needSig()) return; const b=e.currentTarget, s=b.querySelector("span"), t=s.textContent; b.disabled=true; s.textContent="جارٍ تجهيز الملف…"; try{ await savePdf(await makePdf()); }catch(x){ console.error(x); toast("تعذّر تجهيز الملف على هذا الجهاز"); } b.disabled=false; s.textContent=t; };
 $("#bSend").onclick=send;
+let NUM="";   /* رقم العقد من قسم «العقود» في ملف الصادر */
 let SUB="";   /* معرّف المحاولة: يمنع تكرار العقد عند إعادة الإرسال */
 async function send(){
   if(needInfo()||needAck()||needSig()) return;
-  dialog("جارٍ اعتماد العقد…",["تجهيز نسخة العقد","إرسال العقد إلى إدارة بيان"],"يُرجى إبقاء الصفحة مفتوحة حتى اكتمال الإرسال."); step(0,"run");
-  let pdf; try{ pdf=await makePdf(); }catch(x){ console.error(x); step(0,"fail"); $("#finMsg").textContent="تعذّر تجهيز ملف العقد على هذا الجهاز. البيانات محفوظة."; acts_([["إعادة المحاولة","p",send],["إغلاق","g",closeD]]); return; }
-  step(0,"done");
-  if(!SCRIPT_URL){ step(1,"skip"); $("#finT").textContent="نسخة معاينة"; $("#finMsg").textContent="العقد جاهز، ولم يُرسل إلى أي جهة لأن هذه نسخة معاينة. يمكن تحميل ملف العقد لمراجعته."; acts_([["تحميل العقد PDF","p",()=>savePdf(pdf)],["إغلاق","g",closeD]]); return; }
-  step(1,"run"); const id=SUB=SUB||"C"+Date.now().toString(36).toUpperCase(); let j=null;
-  try{ j=await post({id,code:S.code,data:S.d,hijri:(hijri(S.d.date)||[]).join("/"),ack:S.ack,pdf}); }catch(x){}
-  if(j&&(j.error==="code"||j.error==="wait")){ step(1,"fail"); $("#finT").textContent="تعذّر الإرسال"; $("#finMsg").textContent=j.error==="wait"?"الخدمة مشغولة. تُعاد المحاولة لاحقاً، والبيانات محفوظة.":"كود الجهة لم يعد فعّالاً. يُتواصل مع إدارة بيان، والبيانات محفوظة."; acts_([["إغلاق","g",closeD]]); return; }
-  if(!j||!j.ok){ step(1,"fail"); $("#finT").textContent="تعذّر الإرسال"; $("#finMsg").textContent="لم يصل العقد، والبيانات محفوظة على هذا الجهاز. تُعاد المحاولة بعد التحقق من الاتصال."; acts_([["إعادة المحاولة","p",send],["إغلاق","g",closeD]]); return; }
-  step(1,"done"); SUB="";
+  dialog("جارٍ اعتماد العقد…",["أخذ رقم العقد من ملف الصادر","تجهيز نسخة العقد بالرقم","تسجيل العقد في الصادر وإرساله إلى الإدارة"],"يُرجى إبقاء الصفحة مفتوحة حتى اكتمال الإرسال."); step(0,"run");
+  const fail=(k,m)=>{ NUM=""; step(k,"fail"); $("#finT").textContent="تعذّر الإرسال"; $("#finMsg").textContent=m; acts_([["إعادة المحاولة","p",send],["إغلاق","g",closeD]]); };
+  const id=SUB=SUB||"C"+Date.now().toString(36).toUpperCase(); let j=null, pdf;
+  try{ j=await post({action:"num",test:TEST}); }catch(x){}
+  if(!j||!j.ok) return fail(0,"تعذّر أخذ رقم العقد من ملف الصادر، والبيانات محفوظة على هذا الجهاز. تُعاد المحاولة بعد التحقق من الاتصال.");
+  NUM=j.num; step(0,"done");
+  /* إذا سُجّل عقد آخر أثناء التجهيز يعيد الخادم الرقم الصحيح، فيُصدر الملف به من جديد */
+  for(let t=0;t<4;t++){
+    step(1,"run"); step(2,"");
+    try{ pdf=await makePdf(); }catch(x){ console.error(x); return fail(1,"تعذّر تجهيز ملف العقد على هذا الجهاز. البيانات محفوظة."); }
+    step(1,"done"); step(2,"run"); j=null;
+    try{ j=await post({id,test:TEST,num:NUM,code:S.code,data:S.d,hijri:(hijri(S.d.date)||[]).join("/"),ack:S.ack,pdf}); }catch(x){}
+    if(j&&j.error==="num"){ NUM=j.num; continue; } break;
+  }
+  if(j&&(j.error==="code"||j.error==="wait")){ NUM=""; step(2,"fail"); $("#finT").textContent="تعذّر الإرسال"; $("#finMsg").textContent=j.error==="wait"?"الخدمة مشغولة. تُعاد المحاولة لاحقاً، والبيانات محفوظة.":"كود الجهة لم يعد فعّالاً. يُتواصل مع إدارة بيان، والبيانات محفوظة."; acts_([["إغلاق","g",closeD]]); return; }
+  if(!j||!j.ok){ NUM=""; step(2,"fail"); $("#finT").textContent="تعذّر الإرسال"; $("#finMsg").textContent="لم يصل العقد، والبيانات محفوظة على هذا الجهاز. تُعاد المحاولة بعد التحقق من الاتصال."; acts_([["إعادة المحاولة","p",send],["إغلاق","g",closeD]]); return; }
+  step(2,"done"); SUB="";
+  /* عند إعادة إرسال عقد وصل سابقاً يعيد الخادم رقمه المسجَّل */
+  if(j.num&&j.num!==NUM){ NUM=j.num; try{ pdf=await makePdf(); }catch(x){} }
   /* يُحفظ العقد لزر التحميل أعلى الصفحة، ثم تُفتح الصفحة من جديد فارغة. وإن تعذّر حفظه هنا تبقى رسالة الوصول بزر التحميل */
-  try{ await LAST.put({pdf,name:fileName(),label:(S.d.name||"").trim(),note:"رقم المرجع: "+j.ref}); $("#finT").textContent="تم اعتماد العقد"; $("#finMsg").textContent="وصل العقد إلى إدارة بيان."; await new Promise(r=>setTimeout(r,1200)); S=blank(); localStorage.removeItem(KEY); history.replaceState(null,"",location.pathname); location.reload(); return; }catch(x){}
-  S.sent=j.ref; update(); $("#finT").textContent="تم اعتماد العقد"; $("#finMsg").textContent=`وصل العقد إلى إدارة بيان. رقم المرجع: ${j.ref}`; acts_([["تحميل العقد PDF","p",()=>savePdf(pdf)],["إغلاق","g",closeD]]);
+  try{ await LAST.put({pdf,name:fileName(),label:(S.d.name||"").trim(),note:"رقم العقد: "+(j.num||j.ref)}); $("#finT").textContent="تم اعتماد العقد"; $("#finMsg").textContent="رقم العقد: "+NUM+". سُجّل في ملف الصادر ووصل إلى الإدارة."; await new Promise(r=>setTimeout(r,2600)); S=blank(); localStorage.removeItem(KEY); history.replaceState(null,"",location.pathname+(TEST?"?tajriba=1":"")); location.reload(); return; }catch(x){}
+  S.sent=j.num||j.ref; update(); $("#finT").textContent="تم اعتماد العقد"; $("#finMsg").textContent=`سُجّل في ملف الصادر. رقم العقد: ${S.sent}`; acts_([["تحميل العقد PDF","p",()=>savePdf(pdf)],["إغلاق","g",closeD]]);
 }
 if(IDARA){ document.body.classList.add("idara"); $("#idara").hidden=false;
   $("#gI").innerHTML=["dur","term","year"].map(k=>{ const f=F3.find(x=>x[0]===k); return `<div class="f"><label for="n_${k}">${f[1]}</label><select id="n_${k}"><option value="">اختر</option>${f[3].map(o=>`<option>${o}</option>`).join("")}</select></div>`; }).join("");
   $("#gI").onchange=()=>{ const g=k=>$("#n_"+k).value, i=k=>optOf(k).indexOf(g(k))+1, ok=g("dur")&&g("term")&&g("year"); $("#iOut").hidden=!ok; $("#iSeq").textContent=ok?"يشمل العقد: "+SEQ({term:g("term"),year:g("year")},i("dur")).map(q=>`الفصل ${q[0]} ${q[1]}هـ`).join("، ثم ")+".":""; if(ok) $("#iUrl").value=$("#iOpen").href=`${location.origin}${location.pathname}?f=${i("dur")}&b=${i("term")}&y=${g("year")}`; };
   $("#iCopy").onclick=async()=>{ const u=$("#iUrl"); try{ await navigator.clipboard.writeText(u.value); }catch(e){ u.select(); document.execCommand("copy"); } toast("نُسخ الرابط"); };
 }
-LAST.init("aqd","العقد","تحميل العقد PDF"); renderForm(); pics(); update(); gate(); if(!OPEN&&S.code){ $("#code").value=S.code; checkCode(); } { const h=location.hash.slice(1); show(h==="terms"||(h==="sign"&&!missing().length&&S.ack)?h:"info"); }
+if(TEST) $("#tst").hidden=false;
+LAST.init(TEST?"aqd-test":"aqd","العقد","تحميل العقد PDF"); renderForm(); pics(); update(); gate(); if(!OPEN&&S.code){ $("#code").value=S.code; checkCode(); } { const h=location.hash.slice(1); show(h==="terms"||(h==="sign"&&!missing().length&&S.ack)?h:"info"); }
 </script>
 <script>
 /* عدّاد الزيارات الداخلي لمواقع بيان. لا يعمل إلا في الموقع المنشور. */
